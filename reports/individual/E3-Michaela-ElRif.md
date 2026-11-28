@@ -23,7 +23,7 @@ Date dernière mise à jour : 27/11/2026
 
 - **Travail réalisé et outils utilisés :** Participation aux discussions avec les équipes 1 et 2 concernant la préparation des données et les modèles de prévision. Contribution à la réflexion sur le choix des modèles. Recherche personnelle sur TimesFM 2.5 de Google, un modèle pré-entraîné de prévision de séries temporelles, en complément de Chronos-2 proposé avec `Massinissa`.
 
-- **Points discutés :** Analyse du snapshot `hist-20261117` fourni par l'équipe 1, notamment la grille horaire, les doublons, les valeurs manquantes, les zéros mesurés et les valeurs imputées. Discussion sur les données `site_new_dev` et `site_new_test`, leur signification et la manière de récupérer les sites réservés à l'équipe 3 à partir des données préparées, ainsi que sur la possibilité de réutiliser le modèle de l'équipe 2.
+- **Points discutés :** Analyse du snapshot `hist-20261117` fourni par l'équipe 1, notamment la grille horaire, les doublons, les valeurs manquantes, les zéros mesurés et les valeurs imputées. Discussion sur les données `S_dev_new` et `S_test_new`, leur signification et la manière de récupérer les sites réservés à l'équipe 3 à partir des données préparées, ainsi que sur la possibilité de réutiliser le modèle de l'équipe 2.
 
 - **Fichiers et résultats :**  Identification de Chronos-2 (Amazon) et TimesFM 2.5 (Google) comme modèles pré-entraînés à explorer pour notre problématique.
 
