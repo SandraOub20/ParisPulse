@@ -4,6 +4,14 @@ Format : [doc/SUIVI_ET_REMISE.md §4](../../doc/SUIVI_ET_REMISE.md). Entrées le
 
 ---
 
+## 2026-11-27 - Appui à l'adaptation locale de TimesFM
+
+- **Date et journée** : 2026-11-27.
+- **Objectif** : contribuer aux travaux de l'équipe sur l'adaptation locale d'un modèle de prévision pour les nouveaux sites.
+- **Travail réalisé** : aide apportée à Carl, avec Michaela et Lynda, sur les échanges et le travail d'adaptation de Google TimesFM 2.5 en variante `adapted-v2`. Cette approche conserve les poids du modèle pré-entraîné et combine sa prévision avec un profil horaire calculé à partir de l'historique local autorisé.
+- **Contexte et limites** : l'adaptation vise les budgets de 24 h, 72 h et 168 h d'historique. Les observations des 24 heures à prévoir restent exclues.
+- **Résultat et prochaine étape** : contribution au travail collectif décrit dans le journal de Carl ; les résultats et limites de l'expérience sont consignés dans les fichiers de prévision et d'évaluation E3/E4.
+
 ## 2026-11-24 - Implémentation de la variante gelée Google TimesFM 2.5
 
 - **Date et journée** : 2026-11-24.
@@ -43,3 +51,25 @@ Format : [doc/SUIVI_ET_REMISE.md §4](../../doc/SUIVI_ET_REMISE.md). Entrées le
   - Synchroniser l'environnement avec `uv sync --locked --group dl` et exécuter un cas réel avec les poids Google TimesFM.
   - Vérifier la forme exacte des sorties quantiles avec le modèle réel et enregistrer la preuve d'exécution.
   - Faire une fiche d'expérience gelée avec Chronos-2 et TimesFM sur les mêmes cas, sans mélanger validation et test.
+
+## 2026-11-17 - Réunion hebdomadaire des représentants
+
+- **Objectif** : coordonner les besoins des équipes autour des données et de leur partage.
+- **Travail réalisé et points discutés** : avec Lynda, échange principalement avec l'équipe 1 sur le nettoyage et la transformation des données. Nous avons aussi abordé le volume important des données et les options de stockage/partage : après la suggestion d'utiliser Git LFS plutôt qu'un espace cloud tel que Google Drive, l'équipe a retenu Git LFS. Des points de coordination ont également été abordés avec les équipes 2 et 4.
+- **Résultat** : décision de l'équipe 1 d'utiliser Git LFS pour les fichiers de données volumineux.
+- **Prochaine étape** : poursuivre la coordination sur les formats de données et les interfaces entre équipes.
+
+## 2026-11-16 - Préparation des diapositives de présentation E3
+
+- **Objectif** : préparer avec Michaela les diapositives de la présentation hebdomadaire de l'équipe 3 à partir des notes de Lynda et Massinissa.
+- **Contenu présenté** : objectif de prévoir la fréquentation cyclable des 24 prochaines heures sur un nouveau site avec peu d'historique ; questions sur le transfert d'un modèle global et l'apport d'une adaptation locale ; comparaison des variantes `frozen` et `adapted` avec des budgets de 1, 3 et 7 jours.
+- **Autres points présentés** : profils de sites à considérer, séparation des sites de développement, validation et test final, organisation des fichiers et répartition du travail entre recherche/transfert, prédiction sans adaptation et adaptation.
+- **Piste et prochaine étape** : étudier la sélection des compteurs sources les plus similaires et échanger avec l'équipe 1 sur le filtrage des données entre sites connus et nouveaux.
+
+## 2026-11-10 - Accord sur l'architecture de base
+
+- **Objectif** : établir une base d'architecture commune au projet avant le démarrage des travaux des équipes.
+- **Travail réalisé** : avec Massinissa, réunion avec les représentants de chaque équipe afin de discuter et de s'accorder sur l'architecture de base du projet.
+- **Résultat** : base commune discutée entre les équipes ; cette coordination a facilité la préparation des tâches et des présentations de l'équipe 3.
+
+---
