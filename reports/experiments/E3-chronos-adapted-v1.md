@@ -3,12 +3,24 @@
 Les poids pré-entraînés de Chronos-2 restent gelés. Pour chaque cas, des
 pseudo-prévisions à origines glissantes sont produites à l'intérieur de
 l'historique local autorisé. Les résidus observés servent à estimer des
-corrections additives pour trois plages horaires locales : pointe du matin
-(7–10 h), pointe du soir (17–20 h) et autres heures. Les corrections sont
-réduites lorsque le nombre de fenêtres est faible et appliquées aux prévisions
-seulement si elles améliorent à la fois MAE et RMSE sur ces pseudo-prévisions.
-Les prévisions corrigées sont bornées à zéro. L'évaluation E4 mesure ensuite
-leur performance sur les cibles E3.
+corrections additives pour trois plages horaires locales : matin (6–11 h),
+soir (17–22 h) et autres heures. À 72 h et 168 h, l'adaptation utilise
+séparément les trois plages lorsque suffisamment de données sont disponibles ;
+à 24 h, une correction globale unique est utilisée. Les corrections sont
+réduites vers l'identité par une régression ridge régularisée : la force est
+fixée à 8 à 24 h, contre 4 à 72 h et 168 h. À 72 h et 168 h, une correction de plage nécessite au moins
+8 résidus d'entraînement et 5 résidus de validation ; sinon elle conserve la
+correction globale. Les corrections sont apprises sur 70 % des origines
+glissantes et validées sur les 30 % les plus récentes. Une correction n'est
+conservée pour une plage que si elle améliore à la fois MAE et RMSE sur cette validation ;
+dans le cas contraire, la correction globale ou l'identité est conservée. La
+correction appliquée est affine, `max(0, a × prévision + b)`, puis bornée à zéro.
+L'évaluation E4 mesure ensuite sa performance sur les cibles E3.
+
+*Portée historique :* ce rapport décrit la variante v1 implémentée par
+`Chronos2Calibrator`. Dans le dépôt actuel, la variante `adapted` de
+`predict_24h` utilise désormais adapted-v2 ; les scores ci-dessous proviennent
+des prédictions v1 conservées dans les fichiers E3.
 
 # Comparaison Chronos frozen vs adapted
 
