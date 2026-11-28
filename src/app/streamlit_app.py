@@ -24,6 +24,7 @@ from src.eval.cases import E3_ROLES, case_csv, forecasting_team
 from src.models.known.predict import default_publication_lag
 from src.models.schemas import HORIZON_HOURS, Case
 
+# Couleurs et libellés partagés par les graphiques et les contrôles de l’interface.
 TEAL = "#087f73"
 BLUE = "#245dbb"
 AMBER = "#a45609"
@@ -76,11 +77,15 @@ STATUS_REASONS = {
 }
 
 
+# Crée une signature légère d’un fichier à partir de son chemin, de sa date de modification et de sa taille.
+# Cette signature permet de détecter les mises à jour et d’invalider les données mises en cache.
 def signature(path: Path) -> tuple[Path, int, int]:
     stat = path.stat() if path.is_file() else None
     return (path, stat.st_mtime_ns, stat.st_size) if stat else (path, 0, 0)
 
 
+# Les chargements coûteux sont mis en cache pour éviter de relire les mêmes fichiers à chaque réexécution Streamlit.
+# La version du fichier fait partie des paramètres du cache afin de tenir compte des nouvelles données.
 @st.cache_data(show_spinner=False, max_entries=8)
 def inventory_cached(snapshot: Path, version: tuple) -> pd.DataFrame:
     return v1_service.load_inventory(snapshot)
@@ -91,11 +96,15 @@ def history_cached(snapshot: Path, counter_id: str, version: tuple) -> pd.DataFr
     return v1_service.load_counter_history(snapshot, counter_id)
 
 
+# Les chargements coûteux sont mis en cache pour éviter de relire les mêmes fichiers à chaque réexécution Streamlit.
+# La version du fichier fait partie des paramètres du cache afin de tenir compte des nouvelles données.
 @st.cache_data(show_spinner=False, max_entries=8)
 def archive_cached(versions: tuple, snapshot_id: str) -> pd.DataFrame:
     return service.archived_forecasts(tuple(item[0] for item in versions), snapshot_id)
 
 
+# Rassemble les prévisions E3 archivées correspondant à l’instantané sélectionné.
+# En cas de fichier illisible, l’application affiche un avertissement et renvoie un résultat vide.
 def e3_archives(snapshot_id: str) -> pd.DataFrame:
     try:
         versions = tuple(
@@ -107,6 +116,8 @@ def e3_archives(snapshot_id: str) -> pd.DataFrame:
         return service.archived_forecasts((), snapshot_id)
 
 
+# Les chargements coûteux sont mis en cache pour éviter de relire les mêmes fichiers à chaque réexécution Streamlit.
+# La version du fichier fait partie des paramètres du cache afin de tenir compte des nouvelles données.
 @st.cache_data(show_spinner=False, max_entries=8)
 def cases_cached(version: tuple, snapshot_id: str) -> pd.DataFrame:
     path, _, _ = version
@@ -125,6 +136,7 @@ def context_cached(version: tuple) -> pd.DataFrame:
     return pd.read_csv(path, dtype="string") if path.is_file() else pd.DataFrame()
 
 
+# Fichiers qui composent la publication officielle des résultats et de la couverture E4.
 E4_FILES = (
     evaluation_service.SCORES_FILE,
     evaluation_service.COVERAGE_FILE,
@@ -146,6 +158,8 @@ def official_results_cached(root: Path, version: tuple) -> evaluation_service.Of
     return evaluation_service.load_official_results(root)
 
 
+# Charge les scores officiels E4 et affiche les équipes correspondant au périmètre sélectionné.
+# Ces résultats globaux sont indépendants du compteur affiché dans l’explorateur.
 def show_e4_evaluation(scenario: str = SCENARIOS[2]) -> None:
     """Scores globaux E4, indépendants du compteur ; le périmètre choisit les vues."""
     try:
@@ -158,6 +172,8 @@ def show_e4_evaluation(scenario: str = SCENARIOS[2]) -> None:
     show_official_evaluation(results, teams=teams)
 
 
+# Construit la carte interactive des compteurs disposant de coordonnées géographiques.
+# Un clic sur un marqueur met à jour le compteur sélectionné dans le panneau de prévision.
 def render_map(counters: pd.DataFrame, map_key: str, selection_key: str) -> None:
     points = counters.loc[counters["located"]].copy()
     if points.empty:
@@ -213,6 +229,7 @@ def render_map(counters: pd.DataFrame, map_key: str, selection_key: str) -> None
     )
 
 
+# Formate un horodatage dans le fuseau horaire de Paris pour son affichage dans l’interface.
 def display_date(timestamp: pd.Timestamp) -> str:
     return timestamp.tz_convert(service.LOCAL_TZ).strftime("%d/%m/%Y à %H:%M")
 
@@ -231,6 +248,8 @@ def plot_layout(figure: go.Figure, ylabel: str, height: int) -> None:
     )
 
 
+# Affiche l’historique horaire disponible avant le début de la prévision.
+# Les mesures observées et les valeurs estimées sont distinguées dans le graphique.
 def show_history(history: pd.DataFrame, case: Case, lag: int, *, key: str = "history-plot") -> None:
     if history.empty:
         st.info("Aucune mesure disponible pour ce compteur.")
@@ -280,6 +299,7 @@ def show_history(history: pd.DataFrame, case: Case, lag: int, *, key: str = "his
     )
 
 
+# Présente la couverture de l’historique et les heures pour lesquelles aucun comptage exploitable n’est disponible.
 def show_missing_history(
     history: pd.DataFrame, case: Case | None, lag: int, widget_key: str
 ) -> None:
@@ -311,6 +331,7 @@ def show_missing_history(
     show_coverage(hourly_window(history, start, end))
 
 
+# Affiche le contexte E1 connu au départ du cas, notamment le calendrier et les prévisions météo.
 def show_context(snapshot: Path, case: Case) -> None:
     try:
         context = service.context_for_case(
@@ -353,6 +374,7 @@ def show_context(snapshot: Path, case: Case) -> None:
         )
 
 
+# Additionne les durées disponibles de préparation, d’inférence, d’adaptation et d’attente pour une étude.
 def time_for_study(study: service.Study) -> float | None:
     if study.runs.empty:
         return None
@@ -365,6 +387,8 @@ def time_for_study(study: service.Study) -> float | None:
     return float(seconds) if pd.notna(seconds) else None
 
 
+# Présente le résultat d’une étude : couverture des prévisions, replis, indicateurs et courbes.
+# Le détail horaire précise le statut et la provenance de chaque valeur, puis l’étude peut être téléchargée.
 def show_study(studies: tuple[service.Study, ...], evaluations: tuple[dict, ...] | None) -> None:
     study = studies[0]
     case = study.case
@@ -472,6 +496,8 @@ def show_study(studies: tuple[service.Study, ...], evaluations: tuple[dict, ...]
     )
 
 
+# Compare plusieurs méthodes sur le même cas, en affichant la couverture, les replis et les temps de calcul.
+# Les scores ne sont comparés que lorsque les méthodes disposent toutes des 24 heures prévues.
 def show_comparison(
     studies: tuple[service.Study, ...], evaluations: tuple[dict, ...] | None
 ) -> None:
@@ -510,6 +536,8 @@ def show_comparison(
         st.caption("Les deux scores utilisent les mêmes heures réellement mesurées.")
 
 
+# Recherche les cas officiels E4 correspondant à l’instantané, au compteur et au scénario sélectionnés.
+# Vérifie également que le rôle spatial enregistré dans les cas correspond à celui de l’inventaire.
 def protocol_cases(snapshot_id: str, counter: pd.Series, scenario: str) -> pd.DataFrame:
     tables = []
     try:
@@ -533,6 +561,8 @@ def protocol_cases(snapshot_id: str, counter: pd.Series, scenario: str) -> pd.Da
     return pd.concat(tables, ignore_index=True) if tables else pd.DataFrame()
 
 
+# Prépare un cas de prévision pour un site connu à partir de son historique de mesures publiées.
+# La date et la méthode sont choisies dans l’interface ; un cas officiel E4 est repris lorsqu’il existe.
 def configure_known(
     counter: pd.Series,
     history: pd.DataFrame,
@@ -589,6 +619,8 @@ def configure_known(
     return case, method, None
 
 
+# Prépare un cas de prévision pour un nouveau site en respectant le budget fixe d’historique local.
+# Les cas E4, les prévisions archivées et les méthodes calculables à la demande sont proposés ici.
 def configure_new(
     counter: pd.Series,
     history: pd.DataFrame,
@@ -701,6 +733,8 @@ def configure_new(
     return case, method, Path(file) if file else None
 
 
+# Détermine les dates possibles pour un nouveau site avec le budget d’historique sélectionné.
+# La période proposée reste limitée par les mesures réellement publiées pour ce compteur.
 def configure_new_date(
     counter: pd.Series,
     history: pd.DataFrame,
@@ -746,6 +780,7 @@ def configure_new_date(
     return service.technical_new_case(counter, day, snapshot.name, budget, lag)
 
 
+# Point d’entrée de l’application Streamlit : configure la page, affiche l’en-tête et crée les onglets principaux.
 def main() -> None:
     st.set_page_config(page_title="ParisPulse", layout="wide")
 
@@ -899,6 +934,8 @@ def main() -> None:
         show_e4_evaluation(st.session_state.get(PERIMETER_KEY, SCENARIOS[2]))
 
 
+# Orchestre l’exploration des compteurs et la prévision sur 24 heures pour le compteur sélectionné.
+# Cette vue relie les données E1, les cas E2/E3/E4, les archives et les différents panneaux de résultat.
 def show_counter_explorer() -> None:
     """Carte, prévision sur 24 h et étude d'un cas pour le compteur sélectionné."""
     directories = sorted(
@@ -925,6 +962,7 @@ def show_counter_explorer() -> None:
         st.error(f"Impossible de lire l’inventaire : {error}")
         return
 
+        # Déduit le rôle de chaque compteur pour distinguer les sites connus, les nouveaux sites et l’inventaire seul.
     inventory["site_role"] = inventory.apply(service.counter_role, axis=1)
     known = inventory["site_role"].eq("S_train")
     new = inventory["site_role"].isin(E3_ROLES)
@@ -1037,6 +1075,7 @@ def show_counter_explorer() -> None:
                 format_func=labels.__getitem__,
             )
             selection = (snapshot_id, scenario, selected)
+                        # Un changement de jeu de données, de périmètre ou de compteur rend l’ancien résultat obsolète.
             if st.session_state.get("selection") != selection:
                 st.session_state["selection"] = selection
                 st.session_state.pop("forecast-result", None)
@@ -1090,6 +1129,8 @@ def show_counter_explorer() -> None:
                         )
                     )
                 context_version = signature(snapshot / "context.csv")
+                                # La clé du calcul regroupe le cas, la méthode et les versions des données utilisées.
+                                # Si l’un de ces éléments change, le résultat précédent ne doit pas être réutilisé.
                 run_key = (
                     case,
                     method,
@@ -1123,6 +1164,7 @@ def show_counter_explorer() -> None:
                     help=f"Une ligne pour le cas {case.case_id}.",
                 )
                 action = "Ouvrir la prévision" if opens_only else "Calculer la prévision"
+                                # Le calcul ou l’ouverture de l’archive ne démarre qu’après l’action explicite de l’utilisateur.
                 if st.button(action, type="primary", width="stretch"):
                     st.session_state.pop("forecast-result", None)
                     st.session_state["study-tab"] = "Prévision"
