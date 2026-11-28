@@ -1,0 +1,305 @@
+{
+  "scenario_id": "R6-nouveau-site-methode-indisponible",
+  "title": "Nouveau site, cas technique : aucune méthode exécutable ici",
+  "data_label": "real:hist-20261117",
+  "routing_version": "e5-routing-v0.3",
+  "routing_status": "provisional_not_validated_by_E4",
+  "case_id": "coverage-100042374-109042374-20260630T2200_b168",
+  "counter_id": "100042374-109042374",
+  "origin": "2026-06-30T22:00:00+00:00",
+  "case_source": "technical",
+  "final_status": "unavailable",
+  "final_reason": "no_complete_result:no_precomputed_result:coverage-100042374-109042374-20260630T2200_b168",
+  "steps": {
+    "1_counter": {
+      "counter_id": "100042374-109042374",
+      "site_role": "S_dev_new",
+      "selection_status": "reserved_dev_new",
+      "scenario": "new_site",
+      "case_source": "technical",
+      "case_id": "coverage-100042374-109042374-20260630T2200_b168",
+      "local_budget_hours": 168
+    },
+    "2_history": {
+      "present_in_history": true,
+      "n_rows": 25222,
+      "n_published_measurements": 1652,
+      "n_estimated_or_missing": 23570,
+      "first_timestamp": "2023-10-16T00:00:00+00:00",
+      "last_timestamp": "2026-08-31T21:00:00+00:00",
+      "n_rows_after_information_cutoff": 1512
+    },
+    "3_data_checks": {
+      "information_cutoff": "2026-06-29T22:00:00+00:00",
+      "publication_lag_hours": 24,
+      "local_window_start": "2026-06-22T22:00:00+00:00",
+      "n_measured_hours_usable": 168,
+      "required_hours": 1,
+      "history_sufficient": true,
+      "history_age_hours": 0.0,
+      "freshness_threshold_hours": 168,
+      "freshness_status": "provisional_not_validated",
+      "history_fresh": true
+    },
+    "4_coverage": {
+      "pre_forecast_status": "supported",
+      "eligible_methods": [
+        "e3-chronos2-frozen-precomputed"
+      ],
+      "n_eligible_on_demand": 0,
+      "refusal_reason": null
+    },
+    "5_routing": {
+      "routing_version": "e5-routing-v0.3",
+      "routing_status": "provisional_not_validated_by_E4",
+      "chain": [
+        "e3-chronos2-adapted",
+        "e3-chronos2-frozen",
+        "e3-chronos2-frozen-precomputed"
+      ],
+      "plan": [
+        {
+          "rank": 1,
+          "method": "e3-chronos2-adapted",
+          "eligible": false,
+          "reason": "not_implemented_upstream:e3_adaptation_not_implemented"
+        },
+        {
+          "rank": 2,
+          "method": "e3-chronos2-frozen",
+          "eligible": false,
+          "reason": "dependency_missing:chronos"
+        },
+        {
+          "rank": 3,
+          "method": "e3-chronos2-frozen-precomputed",
+          "eligible": true,
+          "reason": null
+        }
+      ]
+    },
+    "6_forecast": {
+      "executed": true,
+      "forecast_source": "no_method_executed",
+      "selected_method": null,
+      "team": "E3",
+      "method_run_id": null,
+      "route_status": "unavailable",
+      "n_predicted_hours": 0,
+      "methods_used_per_hour": [],
+      "attempts": [
+        {
+          "method": "e3-chronos2-adapted",
+          "outcome": "skipped",
+          "reason": "not_implemented_upstream:e3_adaptation_not_implemented"
+        },
+        {
+          "method": "e3-chronos2-frozen",
+          "outcome": "skipped",
+          "reason": "dependency_missing:chronos"
+        },
+        {
+          "method": "e3-chronos2-frozen-precomputed",
+          "outcome": "failed",
+          "reason": "unavailable:no_precomputed_result:coverage-100042374-109042374-20260630T2200_b168"
+        }
+      ]
+    },
+    "7_validation": {
+      "performed": true,
+      "validator": "v1_service.validate_forecast",
+      "validator_passed": true,
+      "validator_message": null,
+      "n_rows": 24,
+      "horizons_1_to_24_unique": true,
+      "timestamps_consecutive_from_origin": true,
+      "predictions_non_negative": true,
+      "n_predicted_hours": 0,
+      "n_missing_hours_left_empty": 24,
+      "no_zero_imputed_for_missing": true,
+      "statuses_allowed": true,
+      "status_counts": {
+        "unavailable": 24
+      },
+      "case_and_counter_match": true
+    },
+    "8_explanation": {
+      "final_status": "unavailable",
+      "is_fallback": false,
+      "text": "Routage e5-routing-v0.3 (provisional_not_validated_by_E4).\nHistorique mesuré utilisable : 168 h avant la coupure 2026-06-29T22:00:00+00:00.\nDernière mesure publiée 0 h avant la coupure (seuil 168 h, provisional_not_validated).\n- e3-chronos2-adapted écartée sans calcul : not_implemented_upstream:e3_adaptation_not_implemented.\n- e3-chronos2-frozen écartée sans calcul : dependency_missing:chronos.\n- e3-chronos2-frozen-precomputed essayée, résultat incomplet : unavailable:no_precomputed_result:coverage-100042374-109042374-20260630T2200_b168.\nAucune méthode éligible : aucune prévision n'est produite."
+    },
+    "9_routing_only_cross_check": {
+      "applicable": false
+    }
+  },
+  "forecast": [
+    {
+      "horizon": 1,
+      "target_timestamp": "2026-06-30T22:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 2,
+      "target_timestamp": "2026-06-30T23:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 3,
+      "target_timestamp": "2026-07-01T00:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 4,
+      "target_timestamp": "2026-07-01T01:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 5,
+      "target_timestamp": "2026-07-01T02:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 6,
+      "target_timestamp": "2026-07-01T03:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 7,
+      "target_timestamp": "2026-07-01T04:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 8,
+      "target_timestamp": "2026-07-01T05:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 9,
+      "target_timestamp": "2026-07-01T06:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 10,
+      "target_timestamp": "2026-07-01T07:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 11,
+      "target_timestamp": "2026-07-01T08:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 12,
+      "target_timestamp": "2026-07-01T09:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 13,
+      "target_timestamp": "2026-07-01T10:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 14,
+      "target_timestamp": "2026-07-01T11:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 15,
+      "target_timestamp": "2026-07-01T12:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 16,
+      "target_timestamp": "2026-07-01T13:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 17,
+      "target_timestamp": "2026-07-01T14:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 18,
+      "target_timestamp": "2026-07-01T15:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 19,
+      "target_timestamp": "2026-07-01T16:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 20,
+      "target_timestamp": "2026-07-01T17:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 21,
+      "target_timestamp": "2026-07-01T18:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 22,
+      "target_timestamp": "2026-07-01T19:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 23,
+      "target_timestamp": "2026-07-01T20:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    },
+    {
+      "horizon": 24,
+      "target_timestamp": "2026-07-01T21:00:00+00:00",
+      "y_pred": null,
+      "method_used": null,
+      "prediction_status": "unavailable"
+    }
+  ]
+}

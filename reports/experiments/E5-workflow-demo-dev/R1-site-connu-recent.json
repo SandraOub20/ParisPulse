@@ -1,0 +1,299 @@
+{
+  "scenario_id": "R1-site-connu-recent",
+  "title": "Site connu à historique récent : méthode préférée calculée à la demande",
+  "data_label": "real:hist-20261117",
+  "routing_version": "e5-routing-v0.4",
+  "routing_status": "provisional_not_validated_by_E4",
+  "case_id": "coverage-100003096-353242251-20260630T2200",
+  "counter_id": "100003096-353242251",
+  "origin": "2026-06-30T22:00:00+00:00",
+  "case_source": "technical",
+  "final_status": "complete",
+  "final_reason": null,
+  "steps": {
+    "1_counter": {
+      "counter_id": "100003096-353242251",
+      "site_role": "S_train",
+      "selection_status": "retained",
+      "scenario": "known_site",
+      "case_source": "technical",
+      "case_id": "coverage-100003096-353242251-20260630T2200",
+      "local_budget_hours": null
+    },
+    "2_history": {
+      "present_in_history": true,
+      "n_rows": 25222,
+      "n_published_measurements": 25178,
+      "n_estimated_or_missing": 44,
+      "first_timestamp": "2023-10-16T00:00:00+00:00",
+      "last_timestamp": "2026-08-31T21:00:00+00:00",
+      "n_rows_after_information_cutoff": 1512
+    },
+    "3_data_checks": {
+      "information_cutoff": "2026-06-29T22:00:00+00:00",
+      "publication_lag_hours": 24,
+      "local_window_start": null,
+      "n_measured_hours_usable": 23694,
+      "required_hours": 168,
+      "history_sufficient": true,
+      "history_age_hours": 0.0,
+      "freshness_threshold_hours": 168,
+      "freshness_status": "provisional_not_validated",
+      "history_fresh": true
+    },
+    "4_coverage": {
+      "pre_forecast_status": "supported",
+      "eligible_methods": [
+        "e2-hgb",
+        "e2-weekly-profile-median",
+        "e2-weekly-naive"
+      ],
+      "n_eligible_on_demand": 3,
+      "refusal_reason": null
+    },
+    "5_routing": {
+      "routing_version": "e5-routing-v0.4",
+      "routing_status": "provisional_not_validated_by_E4",
+      "chain": [
+        "e2-hgb",
+        "e2-weekly-profile-median",
+        "e2-weekly-naive"
+      ],
+      "plan": [
+        {
+          "rank": 1,
+          "method": "e2-hgb",
+          "eligible": true,
+          "reason": null
+        },
+        {
+          "rank": 2,
+          "method": "e2-weekly-profile-median",
+          "eligible": true,
+          "reason": null
+        },
+        {
+          "rank": 3,
+          "method": "e2-weekly-naive",
+          "eligible": true,
+          "reason": null
+        }
+      ]
+    },
+    "6_forecast": {
+      "executed": true,
+      "forecast_source": "computed_live",
+      "selected_method": "e2-hgb",
+      "team": "E2",
+      "method_run_id": "e2-hgb-ctx-20260701-s0-b357",
+      "route_status": "ok",
+      "n_predicted_hours": 24,
+      "methods_used_per_hour": [
+        "hgb"
+      ],
+      "attempts": [
+        {
+          "method": "e2-hgb",
+          "outcome": "selected",
+          "reason": null
+        }
+      ]
+    },
+    "7_validation": {
+      "performed": true,
+      "validator": "v1_service.validate_forecast",
+      "validator_passed": true,
+      "validator_message": null,
+      "n_rows": 24,
+      "horizons_1_to_24_unique": true,
+      "timestamps_consecutive_from_origin": true,
+      "predictions_non_negative": true,
+      "n_predicted_hours": 24,
+      "n_missing_hours_left_empty": 0,
+      "no_zero_imputed_for_missing": true,
+      "statuses_allowed": true,
+      "status_counts": {
+        "ok": 24
+      },
+      "case_and_counter_match": true
+    },
+    "8_explanation": {
+      "final_status": "complete",
+      "is_fallback": false,
+      "text": "Routage e5-routing-v0.4 (provisional_not_validated_by_E4).\nHistorique mesuré utilisable : 23694 h avant la coupure 2026-06-29T22:00:00+00:00.\nDernière mesure publiée 0 h avant la coupure (seuil 168 h, provisional_not_validated).\n- e2-hgb retenue : modèle appris E2 retenu par E2 comme méthode par défaut et proposé par défaut dans l'interface ; refuse lui-même les cas hors domaine (repli déclaré sur la référence)."
+    },
+    "9_routing_only_cross_check": {
+      "applicable": false
+    }
+  },
+  "forecast": [
+    {
+      "horizon": 1,
+      "target_timestamp": "2026-06-30T22:00:00+00:00",
+      "y_pred": 14.471569354784341,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 2,
+      "target_timestamp": "2026-06-30T23:00:00+00:00",
+      "y_pred": 9.373912751257029,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 3,
+      "target_timestamp": "2026-07-01T00:00:00+00:00",
+      "y_pred": 4.961667325113125,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 4,
+      "target_timestamp": "2026-07-01T01:00:00+00:00",
+      "y_pred": 2.5312068066384086,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 5,
+      "target_timestamp": "2026-07-01T02:00:00+00:00",
+      "y_pred": 3.4096544978430723,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 6,
+      "target_timestamp": "2026-07-01T03:00:00+00:00",
+      "y_pred": 8.39939314315359,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 7,
+      "target_timestamp": "2026-07-01T04:00:00+00:00",
+      "y_pred": 31.690257289781187,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 8,
+      "target_timestamp": "2026-07-01T05:00:00+00:00",
+      "y_pred": 146.64590240141172,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 9,
+      "target_timestamp": "2026-07-01T06:00:00+00:00",
+      "y_pred": 386.9943735380555,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 10,
+      "target_timestamp": "2026-07-01T07:00:00+00:00",
+      "y_pred": 328.2351260829695,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 11,
+      "target_timestamp": "2026-07-01T08:00:00+00:00",
+      "y_pred": 153.0630658365446,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 12,
+      "target_timestamp": "2026-07-01T09:00:00+00:00",
+      "y_pred": 108.79784846667697,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 13,
+      "target_timestamp": "2026-07-01T10:00:00+00:00",
+      "y_pred": 116.41910798457353,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 14,
+      "target_timestamp": "2026-07-01T11:00:00+00:00",
+      "y_pred": 111.04653933656132,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 15,
+      "target_timestamp": "2026-07-01T12:00:00+00:00",
+      "y_pred": 86.6705348894439,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 16,
+      "target_timestamp": "2026-07-01T13:00:00+00:00",
+      "y_pred": 91.74694720483956,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 17,
+      "target_timestamp": "2026-07-01T14:00:00+00:00",
+      "y_pred": 103.69070598190237,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 18,
+      "target_timestamp": "2026-07-01T15:00:00+00:00",
+      "y_pred": 164.60248192779758,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 19,
+      "target_timestamp": "2026-07-01T16:00:00+00:00",
+      "y_pred": 256.27956034070723,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 20,
+      "target_timestamp": "2026-07-01T17:00:00+00:00",
+      "y_pred": 230.8431600238356,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 21,
+      "target_timestamp": "2026-07-01T18:00:00+00:00",
+      "y_pred": 99.6663732276464,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 22,
+      "target_timestamp": "2026-07-01T19:00:00+00:00",
+      "y_pred": 51.377054545037964,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 23,
+      "target_timestamp": "2026-07-01T20:00:00+00:00",
+      "y_pred": 49.947958812343465,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 24,
+      "target_timestamp": "2026-07-01T21:00:00+00:00",
+      "y_pred": 32.9617398361616,
+      "method_used": "hgb",
+      "prediction_status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+origin,view_budget_hours,scope,indicator,numerator,denominator,rate,numerator_def,denominator_def
+2026-06-30T22:00:00+00:00,24,inventory,inventoried,113,113,1.0,compteurs de l'inventaire,compteurs inventoriés
+2026-06-30T22:00:00+00:00,24,inventory,in_history,113,113,1.0,compteurs présents dans l'historique fourni,compteurs inventoriés
+2026-06-30T22:00:00+00:00,24,inventory,measured_history,102,113,0.9026548672566371,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs inventoriés
+2026-06-30T22:00:00+00:00,24,inventory,sufficient_history,102,113,0.9026548672566371,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs inventoriés
+2026-06-30T22:00:00+00:00,24,inventory,fresh_history,100,113,0.8849557522123894,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs inventoriés
+2026-06-30T22:00:00+00:00,24,inventory,method_eligible,100,113,0.8849557522123894,compteurs avec au moins une méthode éligible,compteurs inventoriés
+2026-06-30T22:00:00+00:00,24,inventory,method_eligible_on_demand,95,113,0.8407079646017699,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs inventoriés
+2026-06-30T22:00:00+00:00,24,inventory,forecast_complete,95,113,0.8407079646017699,compteurs dont une prévision de 24 h a été réellement calculée,compteurs inventoriés
+2026-06-30T22:00:00+00:00,24,inventory,forecast_complete_among_eligible,95,100,0.95,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-06-30T22:00:00+00:00,24,in_scope,inventoried,112,112,1.0,compteurs de l'inventaire,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,24,in_scope,in_history,112,112,1.0,compteurs présents dans l'historique fourni,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,24,in_scope,measured_history,102,112,0.9107142857142857,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,24,in_scope,sufficient_history,102,112,0.9107142857142857,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,24,in_scope,fresh_history,100,112,0.8928571428571429,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,24,in_scope,method_eligible,100,112,0.8928571428571429,compteurs avec au moins une méthode éligible,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,24,in_scope,method_eligible_on_demand,95,112,0.8482142857142857,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,24,in_scope,forecast_complete,95,112,0.8482142857142857,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,24,in_scope,forecast_complete_among_eligible,95,100,0.95,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-06-30T22:00:00+00:00,72,inventory,inventoried,113,113,1.0,compteurs de l'inventaire,compteurs inventoriés
+2026-06-30T22:00:00+00:00,72,inventory,in_history,113,113,1.0,compteurs présents dans l'historique fourni,compteurs inventoriés
+2026-06-30T22:00:00+00:00,72,inventory,measured_history,102,113,0.9026548672566371,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs inventoriés
+2026-06-30T22:00:00+00:00,72,inventory,sufficient_history,102,113,0.9026548672566371,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs inventoriés
+2026-06-30T22:00:00+00:00,72,inventory,fresh_history,100,113,0.8849557522123894,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs inventoriés
+2026-06-30T22:00:00+00:00,72,inventory,method_eligible,100,113,0.8849557522123894,compteurs avec au moins une méthode éligible,compteurs inventoriés
+2026-06-30T22:00:00+00:00,72,inventory,method_eligible_on_demand,95,113,0.8407079646017699,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs inventoriés
+2026-06-30T22:00:00+00:00,72,inventory,forecast_complete,95,113,0.8407079646017699,compteurs dont une prévision de 24 h a été réellement calculée,compteurs inventoriés
+2026-06-30T22:00:00+00:00,72,inventory,forecast_complete_among_eligible,95,100,0.95,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-06-30T22:00:00+00:00,72,in_scope,inventoried,112,112,1.0,compteurs de l'inventaire,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,72,in_scope,in_history,112,112,1.0,compteurs présents dans l'historique fourni,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,72,in_scope,measured_history,102,112,0.9107142857142857,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,72,in_scope,sufficient_history,102,112,0.9107142857142857,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,72,in_scope,fresh_history,100,112,0.8928571428571429,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,72,in_scope,method_eligible,100,112,0.8928571428571429,compteurs avec au moins une méthode éligible,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,72,in_scope,method_eligible_on_demand,95,112,0.8482142857142857,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,72,in_scope,forecast_complete,95,112,0.8482142857142857,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,72,in_scope,forecast_complete_among_eligible,95,100,0.95,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-06-30T22:00:00+00:00,168,inventory,inventoried,113,113,1.0,compteurs de l'inventaire,compteurs inventoriés
+2026-06-30T22:00:00+00:00,168,inventory,in_history,113,113,1.0,compteurs présents dans l'historique fourni,compteurs inventoriés
+2026-06-30T22:00:00+00:00,168,inventory,measured_history,102,113,0.9026548672566371,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs inventoriés
+2026-06-30T22:00:00+00:00,168,inventory,sufficient_history,102,113,0.9026548672566371,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs inventoriés
+2026-06-30T22:00:00+00:00,168,inventory,fresh_history,100,113,0.8849557522123894,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs inventoriés
+2026-06-30T22:00:00+00:00,168,inventory,method_eligible,100,113,0.8849557522123894,compteurs avec au moins une méthode éligible,compteurs inventoriés
+2026-06-30T22:00:00+00:00,168,inventory,method_eligible_on_demand,95,113,0.8407079646017699,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs inventoriés
+2026-06-30T22:00:00+00:00,168,inventory,forecast_complete,95,113,0.8407079646017699,compteurs dont une prévision de 24 h a été réellement calculée,compteurs inventoriés
+2026-06-30T22:00:00+00:00,168,inventory,forecast_complete_among_eligible,95,100,0.95,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-06-30T22:00:00+00:00,168,in_scope,inventoried,112,112,1.0,compteurs de l'inventaire,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,168,in_scope,in_history,112,112,1.0,compteurs présents dans l'historique fourni,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,168,in_scope,measured_history,102,112,0.9107142857142857,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,168,in_scope,sufficient_history,102,112,0.9107142857142857,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,168,in_scope,fresh_history,100,112,0.8928571428571429,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,168,in_scope,method_eligible,100,112,0.8928571428571429,compteurs avec au moins une méthode éligible,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,168,in_scope,method_eligible_on_demand,95,112,0.8482142857142857,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,168,in_scope,forecast_complete,95,112,0.8482142857142857,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-06-30T22:00:00+00:00,168,in_scope,forecast_complete_among_eligible,95,100,0.95,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-08-31T22:00:00+00:00,24,inventory,inventoried,113,113,1.0,compteurs de l'inventaire,compteurs inventoriés
+2026-08-31T22:00:00+00:00,24,inventory,in_history,113,113,1.0,compteurs présents dans l'historique fourni,compteurs inventoriés
+2026-08-31T22:00:00+00:00,24,inventory,measured_history,102,113,0.9026548672566371,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs inventoriés
+2026-08-31T22:00:00+00:00,24,inventory,sufficient_history,102,113,0.9026548672566371,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs inventoriés
+2026-08-31T22:00:00+00:00,24,inventory,fresh_history,98,113,0.8672566371681416,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs inventoriés
+2026-08-31T22:00:00+00:00,24,inventory,method_eligible,98,113,0.8672566371681416,compteurs avec au moins une méthode éligible,compteurs inventoriés
+2026-08-31T22:00:00+00:00,24,inventory,method_eligible_on_demand,93,113,0.8230088495575221,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs inventoriés
+2026-08-31T22:00:00+00:00,24,inventory,forecast_complete,93,113,0.8230088495575221,compteurs dont une prévision de 24 h a été réellement calculée,compteurs inventoriés
+2026-08-31T22:00:00+00:00,24,inventory,forecast_complete_among_eligible,93,98,0.9489795918367347,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-08-31T22:00:00+00:00,24,in_scope,inventoried,112,112,1.0,compteurs de l'inventaire,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,24,in_scope,in_history,112,112,1.0,compteurs présents dans l'historique fourni,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,24,in_scope,measured_history,102,112,0.9107142857142857,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,24,in_scope,sufficient_history,102,112,0.9107142857142857,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,24,in_scope,fresh_history,98,112,0.875,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,24,in_scope,method_eligible,98,112,0.875,compteurs avec au moins une méthode éligible,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,24,in_scope,method_eligible_on_demand,93,112,0.8303571428571429,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,24,in_scope,forecast_complete,93,112,0.8303571428571429,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,24,in_scope,forecast_complete_among_eligible,93,98,0.9489795918367347,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-08-31T22:00:00+00:00,72,inventory,inventoried,113,113,1.0,compteurs de l'inventaire,compteurs inventoriés
+2026-08-31T22:00:00+00:00,72,inventory,in_history,113,113,1.0,compteurs présents dans l'historique fourni,compteurs inventoriés
+2026-08-31T22:00:00+00:00,72,inventory,measured_history,102,113,0.9026548672566371,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs inventoriés
+2026-08-31T22:00:00+00:00,72,inventory,sufficient_history,102,113,0.9026548672566371,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs inventoriés
+2026-08-31T22:00:00+00:00,72,inventory,fresh_history,98,113,0.8672566371681416,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs inventoriés
+2026-08-31T22:00:00+00:00,72,inventory,method_eligible,98,113,0.8672566371681416,compteurs avec au moins une méthode éligible,compteurs inventoriés
+2026-08-31T22:00:00+00:00,72,inventory,method_eligible_on_demand,93,113,0.8230088495575221,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs inventoriés
+2026-08-31T22:00:00+00:00,72,inventory,forecast_complete,93,113,0.8230088495575221,compteurs dont une prévision de 24 h a été réellement calculée,compteurs inventoriés
+2026-08-31T22:00:00+00:00,72,inventory,forecast_complete_among_eligible,93,98,0.9489795918367347,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-08-31T22:00:00+00:00,72,in_scope,inventoried,112,112,1.0,compteurs de l'inventaire,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,72,in_scope,in_history,112,112,1.0,compteurs présents dans l'historique fourni,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,72,in_scope,measured_history,102,112,0.9107142857142857,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,72,in_scope,sufficient_history,102,112,0.9107142857142857,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,72,in_scope,fresh_history,98,112,0.875,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,72,in_scope,method_eligible,98,112,0.875,compteurs avec au moins une méthode éligible,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,72,in_scope,method_eligible_on_demand,93,112,0.8303571428571429,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,72,in_scope,forecast_complete,93,112,0.8303571428571429,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,72,in_scope,forecast_complete_among_eligible,93,98,0.9489795918367347,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-08-31T22:00:00+00:00,168,inventory,inventoried,113,113,1.0,compteurs de l'inventaire,compteurs inventoriés
+2026-08-31T22:00:00+00:00,168,inventory,in_history,113,113,1.0,compteurs présents dans l'historique fourni,compteurs inventoriés
+2026-08-31T22:00:00+00:00,168,inventory,measured_history,102,113,0.9026548672566371,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs inventoriés
+2026-08-31T22:00:00+00:00,168,inventory,sufficient_history,102,113,0.9026548672566371,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs inventoriés
+2026-08-31T22:00:00+00:00,168,inventory,fresh_history,98,113,0.8672566371681416,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs inventoriés
+2026-08-31T22:00:00+00:00,168,inventory,method_eligible,98,113,0.8672566371681416,compteurs avec au moins une méthode éligible,compteurs inventoriés
+2026-08-31T22:00:00+00:00,168,inventory,method_eligible_on_demand,93,113,0.8230088495575221,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs inventoriés
+2026-08-31T22:00:00+00:00,168,inventory,forecast_complete,93,113,0.8230088495575221,compteurs dont une prévision de 24 h a été réellement calculée,compteurs inventoriés
+2026-08-31T22:00:00+00:00,168,inventory,forecast_complete_among_eligible,93,98,0.9489795918367347,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-08-31T22:00:00+00:00,168,in_scope,inventoried,112,112,1.0,compteurs de l'inventaire,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,168,in_scope,in_history,112,112,1.0,compteurs présents dans l'historique fourni,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,168,in_scope,measured_history,102,112,0.9107142857142857,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,168,in_scope,sufficient_history,102,112,0.9107142857142857,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,168,in_scope,fresh_history,98,112,0.875,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,168,in_scope,method_eligible,98,112,0.875,compteurs avec au moins une méthode éligible,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,168,in_scope,method_eligible_on_demand,93,112,0.8303571428571429,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,168,in_scope,forecast_complete,93,112,0.8303571428571429,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-08-31T22:00:00+00:00,168,in_scope,forecast_complete_among_eligible,93,98,0.9489795918367347,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-11-12T23:00:00+00:00,24,inventory,inventoried,113,113,1.0,compteurs de l'inventaire,compteurs inventoriés
+2026-11-12T23:00:00+00:00,24,inventory,in_history,113,113,1.0,compteurs présents dans l'historique fourni,compteurs inventoriés
+2026-11-12T23:00:00+00:00,24,inventory,measured_history,112,113,0.9911504424778761,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs inventoriés
+2026-11-12T23:00:00+00:00,24,inventory,sufficient_history,112,113,0.9911504424778761,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs inventoriés
+2026-11-12T23:00:00+00:00,24,inventory,fresh_history,107,113,0.9469026548672567,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs inventoriés
+2026-11-12T23:00:00+00:00,24,inventory,method_eligible,107,113,0.9469026548672567,compteurs avec au moins une méthode éligible,compteurs inventoriés
+2026-11-12T23:00:00+00:00,24,inventory,method_eligible_on_demand,92,113,0.8141592920353983,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs inventoriés
+2026-11-12T23:00:00+00:00,24,inventory,forecast_complete,92,113,0.8141592920353983,compteurs dont une prévision de 24 h a été réellement calculée,compteurs inventoriés
+2026-11-12T23:00:00+00:00,24,inventory,forecast_complete_among_eligible,92,107,0.8598130841121495,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-11-12T23:00:00+00:00,24,in_scope,inventoried,112,112,1.0,compteurs de l'inventaire,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,24,in_scope,in_history,112,112,1.0,compteurs présents dans l'historique fourni,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,24,in_scope,measured_history,112,112,1.0,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,24,in_scope,sufficient_history,112,112,1.0,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,24,in_scope,fresh_history,107,112,0.9553571428571429,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,24,in_scope,method_eligible,107,112,0.9553571428571429,compteurs avec au moins une méthode éligible,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,24,in_scope,method_eligible_on_demand,92,112,0.8214285714285714,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,24,in_scope,forecast_complete,92,112,0.8214285714285714,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,24,in_scope,forecast_complete_among_eligible,92,107,0.8598130841121495,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-11-12T23:00:00+00:00,72,inventory,inventoried,113,113,1.0,compteurs de l'inventaire,compteurs inventoriés
+2026-11-12T23:00:00+00:00,72,inventory,in_history,113,113,1.0,compteurs présents dans l'historique fourni,compteurs inventoriés
+2026-11-12T23:00:00+00:00,72,inventory,measured_history,112,113,0.9911504424778761,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs inventoriés
+2026-11-12T23:00:00+00:00,72,inventory,sufficient_history,112,113,0.9911504424778761,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs inventoriés
+2026-11-12T23:00:00+00:00,72,inventory,fresh_history,107,113,0.9469026548672567,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs inventoriés
+2026-11-12T23:00:00+00:00,72,inventory,method_eligible,107,113,0.9469026548672567,compteurs avec au moins une méthode éligible,compteurs inventoriés
+2026-11-12T23:00:00+00:00,72,inventory,method_eligible_on_demand,92,113,0.8141592920353983,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs inventoriés
+2026-11-12T23:00:00+00:00,72,inventory,forecast_complete,92,113,0.8141592920353983,compteurs dont une prévision de 24 h a été réellement calculée,compteurs inventoriés
+2026-11-12T23:00:00+00:00,72,inventory,forecast_complete_among_eligible,92,107,0.8598130841121495,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-11-12T23:00:00+00:00,72,in_scope,inventoried,112,112,1.0,compteurs de l'inventaire,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,72,in_scope,in_history,112,112,1.0,compteurs présents dans l'historique fourni,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,72,in_scope,measured_history,112,112,1.0,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,72,in_scope,sufficient_history,112,112,1.0,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,72,in_scope,fresh_history,107,112,0.9553571428571429,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,72,in_scope,method_eligible,107,112,0.9553571428571429,compteurs avec au moins une méthode éligible,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,72,in_scope,method_eligible_on_demand,92,112,0.8214285714285714,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,72,in_scope,forecast_complete,92,112,0.8214285714285714,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,72,in_scope,forecast_complete_among_eligible,92,107,0.8598130841121495,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-11-12T23:00:00+00:00,168,inventory,inventoried,113,113,1.0,compteurs de l'inventaire,compteurs inventoriés
+2026-11-12T23:00:00+00:00,168,inventory,in_history,113,113,1.0,compteurs présents dans l'historique fourni,compteurs inventoriés
+2026-11-12T23:00:00+00:00,168,inventory,measured_history,112,113,0.9911504424778761,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs inventoriés
+2026-11-12T23:00:00+00:00,168,inventory,sufficient_history,112,113,0.9911504424778761,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs inventoriés
+2026-11-12T23:00:00+00:00,168,inventory,fresh_history,107,113,0.9469026548672567,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs inventoriés
+2026-11-12T23:00:00+00:00,168,inventory,method_eligible,107,113,0.9469026548672567,compteurs avec au moins une méthode éligible,compteurs inventoriés
+2026-11-12T23:00:00+00:00,168,inventory,method_eligible_on_demand,92,113,0.8141592920353983,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs inventoriés
+2026-11-12T23:00:00+00:00,168,inventory,forecast_complete,92,113,0.8141592920353983,compteurs dont une prévision de 24 h a été réellement calculée,compteurs inventoriés
+2026-11-12T23:00:00+00:00,168,inventory,forecast_complete_among_eligible,92,107,0.8598130841121495,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible
+2026-11-12T23:00:00+00:00,168,in_scope,inventoried,112,112,1.0,compteurs de l'inventaire,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,168,in_scope,in_history,112,112,1.0,compteurs présents dans l'historique fourni,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,168,in_scope,measured_history,112,112,1.0,compteurs avec au moins une heure mesurée et publiée avant la coupure,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,168,in_scope,sufficient_history,112,112,1.0,compteurs avec assez d'heures mesurées pour au moins une méthode,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,168,in_scope,fresh_history,107,112,0.9553571428571429,compteurs avec historique suffisant et dernière mesure récente (seuil provisoire),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,168,in_scope,method_eligible,107,112,0.9553571428571429,compteurs avec au moins une méthode éligible,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,168,in_scope,method_eligible_on_demand,92,112,0.8214285714285714,compteurs avec une méthode éligible calculée à la demande (hors pré-calcul),compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,168,in_scope,forecast_complete,92,112,0.8214285714285714,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec scénario (rôle de site connu ou nouveau)
+2026-11-12T23:00:00+00:00,168,in_scope,forecast_complete_among_eligible,92,107,0.8598130841121495,compteurs dont une prévision de 24 h a été réellement calculée,compteurs avec au moins une méthode éligible

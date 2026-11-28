@@ -1,0 +1,81 @@
+{
+  "scenario_id": "R7-compteur-hors-perimetre",
+  "title": "Compteur inventorié mais exclu par E1",
+  "data_label": "real:hist-20261117",
+  "routing_version": "e5-routing-v0.4",
+  "routing_status": "provisional_not_validated_by_E4",
+  "case_id": "coverage-100003098-101003098-20260630T2200",
+  "counter_id": "100003098-101003098",
+  "origin": "2026-06-30T22:00:00+00:00",
+  "case_source": "technical",
+  "final_status": "out_of_scope",
+  "final_reason": "site_role=none;selection_status=excluded",
+  "steps": {
+    "1_counter": {
+      "counter_id": "100003098-101003098",
+      "site_role": "none",
+      "selection_status": "excluded",
+      "scenario": null,
+      "case_source": "technical",
+      "case_id": "coverage-100003098-101003098-20260630T2200",
+      "local_budget_hours": null
+    },
+    "2_history": {
+      "present_in_history": true,
+      "n_rows": 25222,
+      "n_published_measurements": 24611,
+      "n_estimated_or_missing": 611,
+      "first_timestamp": "2023-10-16T00:00:00+00:00",
+      "last_timestamp": "2026-08-31T21:00:00+00:00",
+      "n_rows_after_information_cutoff": 1512
+    },
+    "3_data_checks": {
+      "information_cutoff": "2026-06-29T22:00:00+00:00",
+      "publication_lag_hours": 24,
+      "local_window_start": null,
+      "n_measured_hours_usable": null,
+      "required_hours": null,
+      "history_sufficient": null,
+      "history_age_hours": null,
+      "freshness_threshold_hours": 168,
+      "freshness_status": "provisional_not_validated",
+      "history_fresh": null
+    },
+    "4_coverage": {
+      "pre_forecast_status": "out_of_scope",
+      "eligible_methods": [],
+      "n_eligible_on_demand": 0,
+      "refusal_reason": "site_role=none;selection_status=excluded"
+    },
+    "5_routing": {
+      "routing_version": "e5-routing-v0.4",
+      "routing_status": "provisional_not_validated_by_E4",
+      "chain": [],
+      "plan": null
+    },
+    "6_forecast": {
+      "executed": false,
+      "forecast_source": "no_method_executed",
+      "selected_method": null,
+      "team": null,
+      "method_run_id": null,
+      "route_status": null,
+      "n_predicted_hours": null,
+      "methods_used_per_hour": [],
+      "attempts": []
+    },
+    "7_validation": {
+      "performed": false,
+      "reason": "aucune prévision produite"
+    },
+    "8_explanation": {
+      "final_status": "out_of_scope",
+      "is_fallback": null,
+      "text": "Compteur inventorié sans scénario de prévision (site_role=none;selection_status=excluded) : aucun calcul."
+    },
+    "9_routing_only_cross_check": {
+      "applicable": false
+    }
+  },
+  "forecast": null
+}

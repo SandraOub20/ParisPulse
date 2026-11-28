@@ -1,0 +1,52 @@
+{
+  "data_label": "real:hist-20261117",
+  "snapshot_id": "hist-20261117",
+  "source": "livraison/hist-20261117.zip",
+  "sha256": {
+    "counters.csv": "3f5600012720f9918fb34501873aa6439ba645abcdf47dd8c8b613c06fd7daa9",
+    "inventory_quality.csv": "5fa7a4c94319a35920814dddcdb0f22623d74282c5a409c9bb6189e40b8feed7",
+    "counts.csv": "6bd3039dc68a62eb69a822caffe41f9434ee83de36d8495921439fc9ece9b79f"
+  },
+  "n_inventoried": 113,
+  "origins": [
+    "2026-06-30T22:00:00+00:00",
+    "2026-08-31T22:00:00+00:00",
+    "2026-11-12T23:00:00+00:00"
+  ],
+  "budgets": [
+    24,
+    72,
+    168
+  ],
+  "max_history_age_hours": 168,
+  "freshness_status": "provisional_not_validated",
+  "routing_version": "e5-routing-v0.3",
+  "routing_status": "provisional_not_validated_by_E4",
+  "publication_lag_hours": 24,
+  "forecasts_computed": true,
+  "protocol_id": "coverage-technical",
+  "contract_columns": [
+    "case_id",
+    "counter_id",
+    "origin",
+    "scenario",
+    "method_run_id",
+    "local_budget_hours",
+    "coverage_status",
+    "n_predicted_hours",
+    "is_complete_24h",
+    "status_reason",
+    "protocol_id",
+    "snapshot_id"
+  ],
+  "non_contract_statuses": [
+    "out_of_scope",
+    "stale_history",
+    "unavailable"
+  ],
+  "n_contract_rows": 429,
+  "elapsed_seconds": 2373.0,
+  "python": "3.11.9",
+  "pandas": "2.3.3",
+  "command": "python -m src.app.coverage_report --snapshot-zip livraison/hist-20261117.zip --snapshot-id hist-20261117 --origins 2026-06-30T22:00:00+00:00 2026-08-31T22:00:00+00:00 2026-11-12T23:00:00+00:00 --budgets 24 72 168 --out-dir reports/experiments/E5-couverture --report-md reports/experiments/E5-couverture.md"
+}

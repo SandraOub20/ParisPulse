@@ -1,0 +1,96 @@
+{
+  "scenario_id": "R4-nouveau-site-erreur-enregistree",
+  "title": "Nouveau site, cas E4 sans mesure dans le support : erreur E3 enregistrée",
+  "data_label": "real:hist-20261117",
+  "routing_version": "e5-routing-v0.4",
+  "routing_status": "provisional_not_validated_by_E4",
+  "case_id": "100042374-109042374_20260823T22_new_site_b24",
+  "counter_id": "100042374-109042374",
+  "origin": "2026-08-23T22:00:00+00:00",
+  "case_source": "e4_case",
+  "final_status": "data_unavailable",
+  "final_reason": "no_measured_history_before_local_support",
+  "steps": {
+    "1_counter": {
+      "counter_id": "100042374-109042374",
+      "site_role": "S_dev_new",
+      "selection_status": "reserved_dev_new",
+      "scenario": "new_site",
+      "case_source": "e4_case",
+      "case_id": "100042374-109042374_20260823T22_new_site_b24",
+      "local_budget_hours": 24
+    },
+    "2_history": {
+      "present_in_history": true,
+      "n_rows": 25222,
+      "n_published_measurements": 1652,
+      "n_estimated_or_missing": 23570,
+      "first_timestamp": "2023-10-16T00:00:00+00:00",
+      "last_timestamp": "2026-08-31T21:00:00+00:00",
+      "n_rows_after_information_cutoff": 216
+    },
+    "3_data_checks": {
+      "information_cutoff": "2026-08-22T22:00:00+00:00",
+      "publication_lag_hours": 24,
+      "local_window_start": "2026-08-21T22:00:00+00:00",
+      "n_measured_hours_usable": 0,
+      "required_hours": 1,
+      "history_sufficient": false,
+      "history_age_hours": null,
+      "freshness_threshold_hours": 168,
+      "freshness_status": "provisional_not_validated",
+      "history_fresh": null
+    },
+    "4_coverage": {
+      "pre_forecast_status": "data_unavailable",
+      "eligible_methods": [],
+      "n_eligible_on_demand": 0,
+      "refusal_reason": "no_measured_history_before_local_support"
+    },
+    "5_routing": {
+      "routing_version": "e5-routing-v0.4",
+      "routing_status": "provisional_not_validated_by_E4",
+      "chain": [
+        "e3-chronos2-adapted",
+        "e3-chronos2-frozen",
+        "e3-chronos2-adapted-precomputed",
+        "e3-chronos2-frozen-precomputed"
+      ],
+      "plan": null
+    },
+    "6_forecast": {
+      "executed": false,
+      "forecast_source": "no_method_executed",
+      "selected_method": null,
+      "team": null,
+      "method_run_id": null,
+      "route_status": null,
+      "n_predicted_hours": null,
+      "methods_used_per_hour": [],
+      "attempts": []
+    },
+    "7_validation": {
+      "performed": false,
+      "reason": "aucune prévision produite"
+    },
+    "8_explanation": {
+      "final_status": "data_unavailable",
+      "is_fallback": null,
+      "text": "Données insuffisantes pour toute méthode (no_measured_history_before_local_support) : aucune méthode appelée."
+    },
+    "9_routing_only_cross_check": {
+      "applicable": true,
+      "routing_alone_eligible": [
+        "e3-chronos2-adapted-precomputed",
+        "e3-chronos2-frozen-precomputed"
+      ],
+      "routing_alone_status": "error",
+      "routing_alone_method": "e3-chronos2-adapted-precomputed",
+      "routing_alone_source": "saved_result_read_not_recalculated",
+      "routing_alone_reason": "no_complete_result:ValueError: 100042374-109042374_20260823T22_new_site_b24 : aucune mesure publiée dans le support local.",
+      "consistent": false,
+      "note": "option a, non corrigée : la couverture refuse ce cas (data_unavailable), mais le routage seul, utilisé par batch, juge encore éligible e3-chronos2-adapted-precomputed, e3-chronos2-frozen-precomputed et l'appelle, faute de contrôle d'historique pour les résultats enregistrés."
+    }
+  },
+  "forecast": null
+}
