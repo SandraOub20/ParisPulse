@@ -1,6 +1,6 @@
 # Journal individuel - Michaela El Rif
 Auteur : Michaela El Rif
-Date dernière mise à jour : 27/11/2026
+Date dernière mise à jour : 28/11/2026
 
 ## 10/11/2026 
 
@@ -23,7 +23,7 @@ Date dernière mise à jour : 27/11/2026
 
 - **Travail réalisé et outils utilisés :** Participation aux discussions avec les équipes 1 et 2 concernant la préparation des données et les modèles de prévision. Contribution à la réflexion sur le choix des modèles. Recherche personnelle sur TimesFM 2.5 de Google, un modèle pré-entraîné de prévision de séries temporelles, en complément de Chronos-2 proposé avec `Massinissa`.
 
-- **Points discutés :** Analyse du snapshot `hist-20261117` fourni par l'équipe 1, notamment la grille horaire, les doublons, les valeurs manquantes, les zéros mesurés et les valeurs imputées. Discussion sur les données `site_new_dev` et `site_new_test`, leur signification et la manière de récupérer les sites réservés à l'équipe 3 à partir des données préparées, ainsi que sur la possibilité de réutiliser le modèle de l'équipe 2.
+- **Points discutés :** Analyse du snapshot `hist-20261117` fourni par l'équipe 1, notamment la grille horaire, les doublons, les valeurs manquantes, les zéros mesurés et les valeurs imputées. Discussion sur les données `S_dev_new` et `S_test_new`, leur signification et la manière de récupérer les sites réservés à l'équipe 3 à partir des données préparées, ainsi que sur la possibilité de réutiliser le modèle de l'équipe 2.
 
 - **Fichiers et résultats :**  Identification de Chronos-2 (Amazon) et TimesFM 2.5 (Google) comme modèles pré-entraînés à explorer pour notre problématique.
 
@@ -65,7 +65,7 @@ Date dernière mise à jour : 27/11/2026
 
 - **Fichiers et résultats :** [`adapt.py`](../../src/models/new/adapt.py), [`predict.py`](../../src/models/new/predict.py), [`validation.example.chronos.adapted.py`](../../src/models/new/validation.example.chronos.adapted.py), ainsi que les fichiers de prévisions et d'évaluation générés dans [`data/prediction_results/EXP-E3/e3-chronos-2-adapted-v1-validation-b24-b72-b168.runs.csv`](../../data/prediction_results/EXP-E3/e3-chronos-2-adapted-v1-validation-b24-b72-b168.runs.csv).
 
-- **Analyse et décision :** Sur la validation, l'adaptation n'améliore pas la MAE par rapport à Chronos-2 gelé : MAE macro de 26,21 contre 26,09 pour le budget de 24 h (1 jour), et de 23,23 contre 22,83 pour le budget de 72 h (3 jours). Chronos-2 gelé reste donc préférable si la MAE est le critère prioritaire. Les légères améliorations de RMSE ne compensent pas la hausse de MAE. Il reste à chercher une meilleure méthode d'adaptation.
+- **Analyse et décision :** Sur les cas de validation, l'adaptation n'améliore pas la MAE par rapport à Chronos-2 gelé : 26,21 contre 26,09 pour le budget de 24 h (1 jour), 23,23 contre 22,83 pour le budget de 72 h (3 jours), et 19,92 contre 19,67 pour le budget de 168 h (7 jours). Chronos-2 gelé reste donc préférable si la MAE est le critère prioritaire. Les légères améliorations de RMSE ne compensent pas la hausse de MAE. Il reste à rechercher une meilleure méthode d'adaptation.
 
 - **Prochaine étape :** Revoir avec Lynda les résultats et explorer d'autres pistes pour améliorer l'adaptation locale de Chronos-2.
 
