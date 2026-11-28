@@ -1,5 +1,7 @@
 """Tests de la chaîne E3 Chronos-2 sans téléchargement de modèle."""
 
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -206,15 +208,42 @@ def test_google_timesfm_negative_median_is_clipped(monkeypatch):
     assert result.predictions.loc[0, "status_reason"] == "negative_quantile_clipped_to_zero"
 
 
-def test_prediction_marks_adaptation_unimplemented_and_refuses_known_site(monkeypatch):
+def test_google_timesfm_adapted_uses_blend_v2(monkeypatch):
+    case = new_site_case()
+    model = FakeGoogleTimesFM()
+    monkeypatch.setattr(new_predict.manager, "load_model", lambda name: model)
+
+    result = new_predict.predict_24h(
+        case,
+        history_for_case(case),
+        variant="adapted",
+        model_name="google_TimesFM_2.5",
+        publication_lag_hours=LAG_HOURS,
+    )
+
+    assert model.horizon == LAG_HOURS + 24
+    assert result.method_run_id == "e3-google-TimesFM_2.5-adapted-v2"
+    assert result.model_run_id == "google-TimesFM_2.5"
+    assert result.predictions["method_used"].eq("google-TimesFM-2.5-adapted-v2").all()
+    assert result.predictions["y_pred"].iloc[0] == pytest.approx(0.9 * 24 + 0.1)
+
+
+def test_adapted_prediction_uses_blend_v2_and_refuses_known_site(monkeypatch):
     case = new_site_case()
     loaded_models = []
     monkeypatch.setattr(
         new_predict.manager, "load_model", lambda name: loaded_models.append(name) or FakeChronos2()
     )
 
-    with pytest.raises(NotImplementedError, match="adapted"):
-        new_predict.predict_24h(case, history_for_case(case), variant="adapted")
+    result = new_predict.predict_24h(
+        case,
+        history_for_case(case),
+        variant="adapted",
+        publication_lag_hours=LAG_HOURS,
+    )
+    assert result.method_run_id == "e3-chronos-2-adapted-v2"
+    assert result.predictions["method_used"].eq("chronos-2-adapted-v2").all()
+    assert result.predictions["y_pred"].iloc[0] == pytest.approx(0.85 * 24 + 0.15)
     assert loaded_models == ["chronos-2"]
 
     monkeypatch.setattr(
@@ -230,8 +259,6 @@ def test_prediction_marks_adaptation_unimplemented_and_refuses_known_site(monkey
 @pytest.mark.parametrize(
     ("model_name", "variant"),
     [
-        ("google_TimesFM_2.5", "adapted"),
-        ("team2", "frozen"),
         ("team2", "adapted"),
     ],
 )
@@ -245,14 +272,93 @@ def test_unimplemented_model_variants_load_then_raise(monkeypatch, model_name, v
 
     case = new_site_case()
     with pytest.raises(NotImplementedError, match=model_name):
+        case = new_site_case()
         new_predict.predict_24h(
             case,
             history_for_case(case),
             variant=variant,
             model_name=model_name,
+            publication_lag_hours=LAG_HOURS,
         )
 
     assert loaded_models == [model_name]
+
+
+def test_team2_frozen_uses_mlp_with_only_available_context(monkeypatch):
+    case = new_site_case()
+    model = SimpleNamespace(
+        model_run_id="e2-mlp-ctx-20260701-s0-9ce9",
+        estimator=object(),
+        config=SimpleNamespace(fit_cutoff=pd.Timestamp("2026-06-30T22:00:00Z")),
+    )
+    context = pd.DataFrame(
+        {
+            "available_at": [
+                ORIGIN - pd.Timedelta(hours=1),
+                ORIGIN + pd.Timedelta(hours=1),
+            ],
+            "context_version": ["e1-context/0.3.0", "future-version"],
+        }
+    )
+    received = {}
+
+    def fake_predict_mlp(estimator, inputs, *, fit_cutoff):
+        received["estimator"] = estimator
+        received["inputs"] = inputs
+        received["fit_cutoff"] = fit_cutoff
+        return SimpleNamespace(values=np.full(24, 7.0), reason=None)
+
+    monkeypatch.setattr(new_predict.manager, "load_model", lambda name: model)
+    monkeypatch.setattr(new_predict.neural, "predict_mlp", fake_predict_mlp)
+
+    result = new_predict.predict_24h(
+        case,
+        history_for_case(case),
+        model_name="team2",
+        context=context,
+        publication_lag_hours=LAG_HOURS,
+    )
+
+    assert received["estimator"] is model.estimator
+    assert received["fit_cutoff"] == model.config.fit_cutoff
+    assert len(received["inputs"].context) == 1
+    assert received["inputs"].context["context_version"].tolist() == ["e1-context/0.3.0"]
+    assert result.model_run_id == model.model_run_id
+    assert result.fit_cutoff == model.config.fit_cutoff
+    assert result.feature_version == new_predict.neural.INPUT_VERSION
+    assert result.status == "ok"
+    assert result.predictions["method_used"].eq("mlp").all()
+    assert result.predictions["y_pred"].tolist() == [7.0] * 24
+
+
+def test_team2_frozen_falls_back_to_weekly_reference_on_mlp_refusal(monkeypatch):
+    case = new_site_case()
+    model = SimpleNamespace(
+        model_run_id="e2-mlp-ctx-20260701-s0-9ce9",
+        estimator=object(),
+        config=SimpleNamespace(fit_cutoff=pd.Timestamp("2026-06-30T22:00:00Z")),
+    )
+    monkeypatch.setattr(new_predict.manager, "load_model", lambda name: model)
+    monkeypatch.setattr(
+        new_predict.neural,
+        "predict_mlp",
+        lambda estimator, inputs, *, fit_cutoff: SimpleNamespace(
+            values=None, reason="mlp_context_missing"
+        ),
+    )
+
+    result = new_predict.predict_24h(
+        case,
+        history_for_case(case),
+        model_name="team2",
+        publication_lag_hours=LAG_HOURS,
+    )
+
+    assert result.status == "fallback"
+    assert result.status_reason == "mlp_context_missing"
+    assert result.predictions["prediction_status"].eq("fallback").all()
+    assert result.predictions["status_reason"].eq("mlp_context_missing").all()
+    assert result.predictions["y_pred"].eq(1.0).all()
 
 
 def test_prediction_refuses_non_reserved_geographic_role(monkeypatch):
