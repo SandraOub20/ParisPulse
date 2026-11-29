@@ -218,7 +218,7 @@ Format : [doc/templates/journal.md](../../doc/templates/journal.md). Entrées da
   - [Pull Request #73](https://github.com/SandraOub20/ParisPulse/pull/73) vers `dev`, ouverte le 28/11.
   - Commit `002972d` (29/11) : bilan `elie-chahoud-bilan-E5.md`. Commits `e19e7c0` et `d6a64d7` (29/11) : réécritures de ce journal.
   - Commit `951d9ae` (29/11) : journal réécrit dans l'ordre chronologique ; présentation `elie-chahoud-README.md` et bilan supprimés, leur contenu étant repris ici. La PR #76 (branche `Team5-elie-journal`), qui ajoutait une ancienne copie du journal sous le nom `elie-chahoud-README.md`, a été fermée sans fusion.
-  - 29/11 : le rapport technique `E5-application-passage-echelle-rapport-final.md` est fusionné dans ce journal, qui devient mon seul document individuel.
+  - Commit `9af1e1d` (29/11) : fusion du rapport technique `E5-application-passage-echelle-rapport-final.md` dans ce journal, devenu mon seul document individuel, et suppression du rapport séparé.
 - **Contrôles (29/11) :** comptage des 171 tests E5 (tableau ci-dessous) ; relance des tests E5 : 170 réussis, 1 ignoré, en 101,8 s ; Ruff (`check` et `format --check`) sans erreur sur mes 21 fichiers ; chiffres de couverture recomptés dans les CSV ; empreintes du code recalculées (identiques à celles de l'annexe).
 - **Résultat :** le 29/11, la PR #73 est ouverte, fusionnable, sans relecture ni commentaire.
 - **Prochaine étape :** obtenir une relecture de l'équipe et faire valider l'ordre des méthodes et les seuils par E4.
@@ -255,7 +255,7 @@ cache_experiment ---> routing, orchestration (prototype isolé)
 
 ## Tests E5
 
-171 tests dans 11 fichiers (`tests/`). Le test ignoré est dans `test_app_coverage.py` : il ne tourne que si Chronos n'est pas installé, pour ne pas charger le vrai modèle.
+171 tests dans 11 fichiers (`tests/`). Le test ignoré est `test_real_e3_validation_accepts_coverage_case` dans `test_app_coverage.py`. Il vérifie que la validation E3 accepte un cas de couverture, puis attend l'erreur « Chronos absent ». Il s'ignore lui-même quand le paquet `chronos` est installé, pour ne pas charger le vrai modèle : c'est le cas avec le groupe `dl`, utilisé pour toutes les exécutions du 28 et du 29/11. Sans `dl`, il s'exécute.
 
 | Fichier | Tests | Fichier | Tests |
 |---|---:|---|---:|
