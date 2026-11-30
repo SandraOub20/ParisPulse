@@ -187,25 +187,25 @@ check_e1.py --old a repéré que 15 compteurs ont changé de rôle entre proto-v
  
 
 ### Date et journée : 27/11/2026
-- Question ou objectif personnel : Est-ce que les différences entre les méthodes d'E2 (6 méthodes) et d'E3 (3 modèles, 3 horizons) sont de vrais écarts ou juste du bruit ? 
+- Question ou objectif personnel : Est-ce que les différences entre les méthodes d'E2 (6 méthodes) et d'E3 (3 modèles, 3 durées historiques) sont de vrais écarts ou juste du bruit ? 
 
 - Travail réalisé et outils utilisés : reliability.py
 
 - Résultat et analyse critique :
 E2 : HGB et MLP avec contexte battent clairement les deux références. Entre HGB et MLP, l'écart n'est que de 0,02 (entre -1,28 et +1,44), soit moins que l'écart entre graines du MLP (0,36) : on ne peut pas les départager. En validation, HGB semble meilleur le week-end (3,6 à 4,9 sur 17 jours) et MLP en semaine (environ 1,5), mais c'est à vérifier sur le test. 
-E3 : Chronos-2 adapté v2 moins version gelée = -0,20 / -0,77 / -0,40 (24 / 72 / 168 h) : l'avantage n'est net qu'à 168 h ; la v1 est moins bonne que la version gelée ; à 168 h, adapté v2 et MLP se valent ; l'adaptation de TimesFM n'apporte rien. Les réglages de la v2 ont été choisis sur des cas déjà évalués en validation, le gain est donc un peu optimiste. La validation tombe sur l'été (2 jours fériés, 7 jours de pluie, ni grève ni grand froid).
+E3 : Chronos-2 adapté v2 moins version gelée = -0,20 / -0,77 / -0,40 (24 / 72 / 168 h) : l'avantage n'est net qu'à 72 h et 168 h ; la v1 est moins bonne que la version gelée ; à 168 h, adapté v2 et MLP se valent ; l'adaptation de TimesFM n'apporte rien. Les réglages de la v2 ont été choisis sur des cas déjà évalués en validation, le gain est donc un peu optimiste. La validation tombe sur l'été (2 jours fériés, 7 jours de pluie, ni grève ni grand froid).
 
 - Prochaine étape : Évaluer les prévisions de test
 
 
 
-### Date et journée : 28/11/2026
+### Date et journée : 28/11/2026 - 29/11/2026
 - Question ou objectif personnel : Que donnent les résultats de test sur les compteurs connus ? Quel modèle conseiller à E5 selon le cas ?
 
 - Travail réalisé et outils utilisés : Rédaction du rapport, ajout de visuels, analyse des scores.
 
 - Résultat et analyse critique :
-Compteurs connus (E2) : HGB et MLP font nettement mieux que les calculs simples de référence. Sur la période de validation, les deux modèles sont presque à égalité (l'écart de 0,02 est plus petit que l'écart dû au hasard entre les essais du MLP). Sur la période de test (93 compteurs), le MLP devient meilleur en moyenne (17,4 contre 19,9 pour HGB), mais il est moins fiable : il manque environ 5 % des cas et fait beaucoup plus d'erreurs quand il pleut (26,7 contre 20,8). De plus, l'avantage de HGB le week-end ne se confirme pas au test.
-Nouveaux compteurs (E3, validation uniquement, 5 compteurs) : Plus on a d'heures de mesures locales (de 24 h à 168 h), plus l'erreur baisse. Chronos-2 adapté v2 est le seul modèle utile sur les trois durées, et son gain reste vrai quand on le vérifie compteur par compteur. À l'inverse, adapter TimesFM prend beaucoup de temps de calcul sans améliorer les résultats.
+Compteurs connus (E2) : Sur la période de test (93 compteurs), le MLP devient meilleur en moyenne (17,4 contre 19,9 pour HGB), mais il est moins fiable : iil bascule en mode repli sur environ 5 % des cas et fait beaucoup plus d'erreurs quand il pleut (26,7 contre 20,8). De plus, l'avantage de HGB le week-end ne se confirme pas au test.
+Nouveaux compteurs (E3, validation uniquement, 5 compteurs) : Plus on a d'heures de mesures locales (de 24 h à 168 h), plus l'erreur baisse. Chronos-2 adapté v2 est le seul modèle utile sur les trois durées.
 Limites : La validation porte uniquement sur l'été, le test d'E2 dure seulement 45 jours en automne, et E3 n'a pas fourni de prévisions pour le test.
 
