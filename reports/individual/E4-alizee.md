@@ -55,15 +55,15 @@
     Vérification des contrôles intégrés dans `metrics.py`. Utilisation d'un script pour confronter le fonctionnnement de `backtest.py` aux spécifications attendues
 
 - **Versions et liens vers les fichiers/résultats :**
-    - `src/eval/metrics.py`
+    - `src/eval/Metrics.py` (première version revue sur Team4), `src/eval/metrics.py` (version final sur Team4-sher)
     - `src/eval/backtest.py`
-    - Script de vérification: 
-    - Dépôt GitHub: brancche `team4-sher`
+    - Script de vérification: `src/eval/check/check_evals.py` (script revue par les autres membres)
+    - Dépôt GitHub: brancche `Team4-sher` et `Team4`
 
 - **Résultat et analyse critique :**
     L'adaptation de `metrics.py` a premis de renforcer les contrôles en amont du calcul des métriques et de mieux prendre en compte les cas partiels ou les données non évaluables. Le calcul par cas permet également de conserver une analyse détaillée des performances. La vérification du backtest a ensuite permis d'examiner sa cohérence avec les données réelles réelles restait toutfois à effectuer
 
-- **Partenaire, retour reçu et usage vérifié**
+- **Partenaire, retour reçu et usage vérifié :**
     Le nouveau fichier `metrics.py`, intégrant les vérifications de cohérence des données et le calcul des métriques par cas, a été utilisé par les membres de l'équipe chargé de la visualisation et du backtest des données
 
 - **Prochaine étape :**
