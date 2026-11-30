@@ -412,7 +412,6 @@ def show_study(studies: tuple[service.Study, ...], evaluations: tuple[dict, ...]
         st.info(
             "Les paramètres de l’adaptation de Chronos-2 ont été choisis "
             "sur les données de validation, sans réentraîner le modèle. "
-            "Ses performances doivent être confirmées sur des données de test indépendantes."
         )
     if n_valid != HORIZON_HOURS:
         st.warning(
