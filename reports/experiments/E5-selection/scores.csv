@@ -1,0 +1,5 @@
+experiment_id,scenario,temporal_split,method_run_id,comparison_population_id,n_expected_cases,n_complete_cases,n_compared_cases,n_compared_hours,n_evaluable_counters,mae_macro,rmse,bias,coverage_24h,n_fallback_cases,protocol_id,snapshot_id
+E5-SELECT-001,known_site,validation,weekly_naive-0.1.0,intersection_complete,6014,6014,6014,133624,95,29.74583292437745,53.66691917368757,2.1518013398229803,1.0,628,proto-v1,hist-20261117
+E5-SELECT-001,known_site,validation,weekly_profile_median-0.1.0,intersection_complete,6014,6014,6014,133624,95,27.011692621120428,47.01980653570403,8.147584350359255,1.0,204,proto-v1,hist-20261117
+E5-SELECT-001,known_site,validation,weekly_naive-0.1.0,intersection_complete_fresh,6014,6014,5758,133548,95,29.74278505276914,53.665326175749705,2.141461215733254,1.0,628,proto-v1,hist-20261117
+E5-SELECT-001,known_site,validation,weekly_profile_median-0.1.0,intersection_complete_fresh,6014,6014,5758,133548,95,27.007903989307096,47.01553066731537,8.139883370613653,1.0,204,proto-v1,hist-20261117

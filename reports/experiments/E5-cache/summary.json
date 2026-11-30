@@ -1,0 +1,69 @@
+{
+  "experiment_id": "E5-CACHE-001",
+  "status": "interim_measurements_isolated_prototypes_not_integrated_application",
+  "complete": false,
+  "stopped_reason": "budget de 25.0 min d\u00e9pass\u00e9 avant verify #1",
+  "layers": {
+    "C1_history_s1": {
+      "cold_median_s": null,
+      "warm_median_s": null,
+      "warm_over_cold": null,
+      "build_seconds": 10.931058099959046,
+      "build_scope": "whole layer",
+      "disk_bytes": 110126766,
+      "saving_per_request_s": null,
+      "break_even_requests": null,
+      "peak_rss_mb_cold": null,
+      "peak_rss_mb_warm": null
+    },
+    "C2_forecast_s2": {
+      "cold_median_s": null,
+      "warm_median_s": null,
+      "warm_over_cold": null,
+      "build_seconds": null,
+      "build_scope": "write overhead per entry",
+      "disk_bytes": 97273,
+      "saving_per_request_s": null,
+      "break_even_requests": null,
+      "peak_rss_mb_cold": null,
+      "peak_rss_mb_warm": null
+    },
+    "C1_history_s3_batch": {
+      "cold_median_s": null,
+      "warm_median_s": null,
+      "warm_over_cold": null,
+      "build_seconds": 10.931058099959046,
+      "build_scope": "whole layer",
+      "disk_bytes": 110126766,
+      "saving_per_request_s": null,
+      "break_even_requests": null,
+      "peak_rss_mb_cold": null,
+      "peak_rss_mb_warm": null
+    },
+    "C2_forecast_s3_batch": {
+      "cold_median_s": null,
+      "warm_median_s": null,
+      "warm_over_cold": null,
+      "build_seconds": null,
+      "build_scope": "write overhead per entry",
+      "disk_bytes": 97273,
+      "saving_per_request_s": null,
+      "break_even_requests": null,
+      "peak_rss_mb_cold": null,
+      "peak_rss_mb_warm": null
+    },
+    "C3_saved_index_s4": {
+      "cold_median_s": null,
+      "warm_median_s": null,
+      "warm_over_cold": null,
+      "build_seconds": 0.6135405999957584,
+      "build_scope": "whole layer",
+      "disk_bytes": 2628433,
+      "saving_per_request_s": null,
+      "break_even_requests": null,
+      "peak_rss_mb_cold": null,
+      "peak_rss_mb_warm": null
+    }
+  },
+  "output_checks": {}
+}

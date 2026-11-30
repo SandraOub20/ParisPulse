@@ -1,0 +1,56 @@
+{
+  "experiment_id": "E5-PARCOURS-001",
+  "data_label": "real:hist-20261117",
+  "snapshot_id": "hist-20261117",
+  "cases_ref": "origin/dev:data/evaluation/proto-v1/cases.csv",
+  "hash_checks": {
+    "cases_sha256": true,
+    "counts_sha256": true
+  },
+  "history_rows_dropped_after_validation": 203513,
+  "validation_target_limit": "2026-08-31T22:00:00+00:00",
+  "routing_version": "e5-routing-v0.4",
+  "routing_status": "provisional_not_validated_by_E4",
+  "freshness_threshold_hours": 168,
+  "scenarios": [
+    {
+      "id": "R1-site-connu-recent",
+      "final_status": "complete",
+      "case_id": "coverage-100003096-353242251-20260630T2200"
+    },
+    {
+      "id": "R2-site-connu-perime",
+      "final_status": "stale_history",
+      "case_id": "coverage-100047545-103047545-20260630T2200"
+    },
+    {
+      "id": "R3-nouveau-site-resultat-enregistre",
+      "final_status": "complete",
+      "case_id": "100042374-109042374_20260630T22_new_site_b24"
+    },
+    {
+      "id": "R4-nouveau-site-erreur-enregistree",
+      "final_status": "data_unavailable",
+      "case_id": "100042374-109042374_20260823T22_new_site_b24"
+    },
+    {
+      "id": "R5-nouveau-site-sans-donnees",
+      "final_status": "data_unavailable",
+      "case_id": "coverage-100049407-353255859-20260630T2200_b168"
+    },
+    {
+      "id": "R6-nouveau-site-methode-indisponible",
+      "final_status": "complete",
+      "case_id": "coverage-100042374-109042374-20260630T2200_b168"
+    },
+    {
+      "id": "R7-compteur-hors-perimetre",
+      "final_status": "out_of_scope",
+      "case_id": "coverage-100003098-101003098-20260630T2200"
+    }
+  ],
+  "python": "3.11.9",
+  "pandas": "2.3.3",
+  "elapsed_seconds": 27.1,
+  "command": "python -m src.app.workflow --snapshot-zip livraison/hist-20261117.zip --snapshot-id hist-20261117 --cases-ref origin/dev:data/evaluation/proto-v1/cases.csv --manifest-ref origin/dev:data/evaluation/proto-v1/cases_manifest.json --out-dir reports/experiments/E5-workflow-demo-dev --report-md reports/experiments/E5-workflow-demo-dev.md"
+}

@@ -1,0 +1,74 @@
+{
+  "experiment_id": "E5-CACHE-001",
+  "status": "interim_measurements_isolated_prototypes_not_integrated_application",
+  "data_label": "real:hist-20261117",
+  "hash_checks": {
+    "cases_sha256": true,
+    "counts_sha256": true
+  },
+  "snapshot_counts_sha256": "6bd3039dc68a62eb69a822caffe41f9434ee83de36d8495921439fc9ece9b79f",
+  "routing_version": "e5-routing-v0.3",
+  "freshness_threshold_hours": 168,
+  "methods_fingerprint": "878ad7ef21523efc",
+  "cache_format": "c1",
+  "plan": [
+    [
+      "build_c1",
+      1
+    ],
+    [
+      "build_c3",
+      1
+    ],
+    [
+      "build_c2",
+      1
+    ],
+    [
+      "verify",
+      1
+    ],
+    [
+      "s1_cold",
+      5
+    ],
+    [
+      "s1_warm",
+      5
+    ],
+    [
+      "s2_cold",
+      5
+    ],
+    [
+      "s2_warm",
+      5
+    ],
+    [
+      "s3_cold",
+      3
+    ],
+    [
+      "s3_warm_c1",
+      3
+    ],
+    [
+      "s3_warm_c2",
+      3
+    ],
+    [
+      "s4_cold",
+      5
+    ],
+    [
+      "s4_warm",
+      5
+    ]
+  ],
+  "max_minutes": 25.0,
+  "elapsed_seconds": 7268.9,
+  "python": "3.11.9",
+  "pandas": "2.3.3",
+  "work_dir_outside_repository": true,
+  "command": "python -m src.app.cache_experiment --snapshot-zip livraison/hist-20261117.zip --snapshot-id hist-20261117 --cases-ref origin/Team4:data/evaluation/proto-v1/cases.csv --manifest-ref origin/Team4:data/evaluation/proto-v1/cases_manifest.json --work-dir <work-dir> --out-dir reports/experiments/E5-cache --max-minutes 25"
+}

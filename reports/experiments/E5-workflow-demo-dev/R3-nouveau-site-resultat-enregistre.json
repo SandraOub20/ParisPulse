@@ -1,0 +1,307 @@
+{
+  "scenario_id": "R3-nouveau-site-resultat-enregistre",
+  "title": "Nouveau site, cas E4 : résultat E3 enregistré, lu sans recalcul",
+  "data_label": "real:hist-20261117",
+  "routing_version": "e5-routing-v0.4",
+  "routing_status": "provisional_not_validated_by_E4",
+  "case_id": "100042374-109042374_20260630T22_new_site_b24",
+  "counter_id": "100042374-109042374",
+  "origin": "2026-06-30T22:00:00+00:00",
+  "case_source": "e4_case",
+  "final_status": "complete",
+  "final_reason": null,
+  "steps": {
+    "1_counter": {
+      "counter_id": "100042374-109042374",
+      "site_role": "S_dev_new",
+      "selection_status": "reserved_dev_new",
+      "scenario": "new_site",
+      "case_source": "e4_case",
+      "case_id": "100042374-109042374_20260630T22_new_site_b24",
+      "local_budget_hours": 24
+    },
+    "2_history": {
+      "present_in_history": true,
+      "n_rows": 25222,
+      "n_published_measurements": 1652,
+      "n_estimated_or_missing": 23570,
+      "first_timestamp": "2023-10-16T00:00:00+00:00",
+      "last_timestamp": "2026-08-31T21:00:00+00:00",
+      "n_rows_after_information_cutoff": 1512
+    },
+    "3_data_checks": {
+      "information_cutoff": "2026-06-29T22:00:00+00:00",
+      "publication_lag_hours": 24,
+      "local_window_start": "2026-06-28T22:00:00+00:00",
+      "n_measured_hours_usable": 24,
+      "required_hours": 1,
+      "history_sufficient": true,
+      "history_age_hours": 0.0,
+      "freshness_threshold_hours": 168,
+      "freshness_status": "provisional_not_validated",
+      "history_fresh": true
+    },
+    "4_coverage": {
+      "pre_forecast_status": "supported",
+      "eligible_methods": [
+        "e3-chronos2-adapted",
+        "e3-chronos2-frozen",
+        "e3-chronos2-adapted-precomputed",
+        "e3-chronos2-frozen-precomputed"
+      ],
+      "n_eligible_on_demand": 2,
+      "refusal_reason": null
+    },
+    "5_routing": {
+      "routing_version": "e5-routing-v0.4",
+      "routing_status": "provisional_not_validated_by_E4",
+      "chain": [
+        "e3-chronos2-adapted",
+        "e3-chronos2-frozen",
+        "e3-chronos2-adapted-precomputed",
+        "e3-chronos2-frozen-precomputed"
+      ],
+      "plan": [
+        {
+          "rank": 1,
+          "method": "e3-chronos2-adapted",
+          "eligible": true,
+          "reason": null
+        },
+        {
+          "rank": 2,
+          "method": "e3-chronos2-frozen",
+          "eligible": true,
+          "reason": null
+        },
+        {
+          "rank": 3,
+          "method": "e3-chronos2-adapted-precomputed",
+          "eligible": true,
+          "reason": null
+        },
+        {
+          "rank": 4,
+          "method": "e3-chronos2-frozen-precomputed",
+          "eligible": true,
+          "reason": null
+        }
+      ]
+    },
+    "6_forecast": {
+      "executed": true,
+      "forecast_source": "computed_live",
+      "selected_method": "e3-chronos2-adapted",
+      "team": "E3",
+      "method_run_id": "e3-chronos-2-adapted-v2",
+      "route_status": "ok",
+      "n_predicted_hours": 24,
+      "methods_used_per_hour": [
+        "chronos-2-adapted-v2"
+      ],
+      "attempts": [
+        {
+          "method": "e3-chronos2-adapted",
+          "outcome": "selected",
+          "reason": null
+        }
+      ]
+    },
+    "7_validation": {
+      "performed": true,
+      "validator": "v1_service.validate_forecast",
+      "validator_passed": true,
+      "validator_message": null,
+      "n_rows": 24,
+      "horizons_1_to_24_unique": true,
+      "timestamps_consecutive_from_origin": true,
+      "predictions_non_negative": true,
+      "n_predicted_hours": 24,
+      "n_missing_hours_left_empty": 0,
+      "no_zero_imputed_for_missing": true,
+      "statuses_allowed": true,
+      "status_counts": {
+        "ok": 24
+      },
+      "case_and_counter_match": true
+    },
+    "8_explanation": {
+      "final_status": "complete",
+      "is_fallback": false,
+      "text": "Routage e5-routing-v0.4 (provisional_not_validated_by_E4).\nHistorique mesuré utilisable : 24 h avant la coupure 2026-06-29T22:00:00+00:00.\nDernière mesure publiée 0 h avant la coupure (seuil 168 h, provisional_not_validated).\n- e3-chronos2-adapted retenue : Chronos-2 adapté v2, version retenue par E3 (gain mesuré sur les cas ayant servi au choix des poids : à confirmer sur S_test_new)."
+    },
+    "9_routing_only_cross_check": {
+      "applicable": false
+    }
+  },
+  "forecast": [
+    {
+      "horizon": 1,
+      "target_timestamp": "2026-06-30T22:00:00+00:00",
+      "y_pred": 23.2850341796875,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 2,
+      "target_timestamp": "2026-06-30T23:00:00+00:00",
+      "y_pred": 17.121679687500002,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 3,
+      "target_timestamp": "2026-07-01T00:00:00+00:00",
+      "y_pred": 13.318377685546874,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 4,
+      "target_timestamp": "2026-07-01T01:00:00+00:00",
+      "y_pred": 12.006768798828126,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 5,
+      "target_timestamp": "2026-07-01T02:00:00+00:00",
+      "y_pred": 12.604742431640627,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 6,
+      "target_timestamp": "2026-07-01T03:00:00+00:00",
+      "y_pred": 12.815142822265626,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 7,
+      "target_timestamp": "2026-07-01T04:00:00+00:00",
+      "y_pred": 19.766192626953124,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 8,
+      "target_timestamp": "2026-07-01T05:00:00+00:00",
+      "y_pred": 58.948571777343744,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 9,
+      "target_timestamp": "2026-07-01T06:00:00+00:00",
+      "y_pred": 327.16015625,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 10,
+      "target_timestamp": "2026-07-01T07:00:00+00:00",
+      "y_pred": 239.52065429687497,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 11,
+      "target_timestamp": "2026-07-01T08:00:00+00:00",
+      "y_pred": 98.67578735351562,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 12,
+      "target_timestamp": "2026-07-01T09:00:00+00:00",
+      "y_pred": 92.356787109375,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 13,
+      "target_timestamp": "2026-07-01T10:00:00+00:00",
+      "y_pred": 108.22061767578126,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 14,
+      "target_timestamp": "2026-07-01T11:00:00+00:00",
+      "y_pred": 115.59465942382812,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 15,
+      "target_timestamp": "2026-07-01T12:00:00+00:00",
+      "y_pred": 107.32894897460938,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 16,
+      "target_timestamp": "2026-07-01T13:00:00+00:00",
+      "y_pred": 106.47305908203126,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 17,
+      "target_timestamp": "2026-07-01T14:00:00+00:00",
+      "y_pred": 126.94143676757812,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 18,
+      "target_timestamp": "2026-07-01T15:00:00+00:00",
+      "y_pred": 190.558251953125,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 19,
+      "target_timestamp": "2026-07-01T16:00:00+00:00",
+      "y_pred": 263.2837646484375,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 20,
+      "target_timestamp": "2026-07-01T17:00:00+00:00",
+      "y_pred": 209.80926513671875,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 21,
+      "target_timestamp": "2026-07-01T18:00:00+00:00",
+      "y_pred": 108.495751953125,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 22,
+      "target_timestamp": "2026-07-01T19:00:00+00:00",
+      "y_pred": 85.79215087890624,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 23,
+      "target_timestamp": "2026-07-01T20:00:00+00:00",
+      "y_pred": 73.1455322265625,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    },
+    {
+      "horizon": 24,
+      "target_timestamp": "2026-07-01T21:00:00+00:00",
+      "y_pred": 53.940460205078125,
+      "method_used": "chronos-2-adapted-v2",
+      "prediction_status": "ok"
+    }
+  ]
+}

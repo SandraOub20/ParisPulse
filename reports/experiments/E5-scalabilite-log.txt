@@ -1,0 +1,18 @@
+batch      n= 10 rep=1 end_to_end=8.96s peak_rss=675MB
+batch      n= 10 rep=2 end_to_end=9.16s peak_rss=675MB
+batch      n= 10 rep=3 end_to_end=8.77s peak_rss=674MB
+batch      n= 25 rep=1 end_to_end=9.65s peak_rss=676MB
+batch      n= 25 rep=2 end_to_end=9.87s peak_rss=677MB
+batch      n= 25 rep=3 end_to_end=9.65s peak_rss=676MB
+batch      n= 50 rep=1 end_to_end=10.87s peak_rss=675MB
+batch      n= 50 rep=2 end_to_end=10.78s peak_rss=675MB
+batch      n= 50 rep=3 end_to_end=10.68s peak_rss=674MB
+batch      n=112 rep=1 end_to_end=19.38s peak_rss=676MB
+batch      n=112 rep=2 end_to_end=14.27s peak_rss=675MB
+batch      n=112 rep=3 end_to_end=14.08s peak_rss=674MB
+sequential n= 10 rep=1 end_to_end=35.64s peak_rss=171MB
+sequential n= 10 rep=2 end_to_end=35.42s peak_rss=170MB
+sequential n= 25 rep=1 end_to_end=148.89s peak_rss=172MB
+sequential n= 25 rep=2 end_to_end=110.16s peak_rss=172MB
+sequential n= 50 rep=1 end_to_end=199.62s peak_rss=174MB
+sequential n= 50 rep=2 end_to_end=364.05s peak_rss=174MB

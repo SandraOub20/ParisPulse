@@ -1,0 +1,106 @@
+{
+  "scenario_id": "R2-site-connu-perime",
+  "title": "Site connu dont la dernière mesure est trop ancienne",
+  "data_label": "real:hist-20261117",
+  "routing_version": "e5-routing-v0.4",
+  "routing_status": "provisional_not_validated_by_E4",
+  "case_id": "coverage-100047545-103047545-20260630T2200",
+  "counter_id": "100047545-103047545",
+  "origin": "2026-06-30T22:00:00+00:00",
+  "case_source": "technical",
+  "final_status": "stale_history",
+  "final_reason": "stale_history:age=3119h,max=168h",
+  "steps": {
+    "1_counter": {
+      "counter_id": "100047545-103047545",
+      "site_role": "S_train",
+      "selection_status": "robustness",
+      "scenario": "known_site",
+      "case_source": "technical",
+      "case_id": "coverage-100047545-103047545-20260630T2200",
+      "local_budget_hours": null
+    },
+    "2_history": {
+      "present_in_history": true,
+      "n_rows": 25222,
+      "n_published_measurements": 20398,
+      "n_estimated_or_missing": 4824,
+      "first_timestamp": "2023-10-16T00:00:00+00:00",
+      "last_timestamp": "2026-08-31T21:00:00+00:00",
+      "n_rows_after_information_cutoff": 1512
+    },
+    "3_data_checks": {
+      "information_cutoff": "2026-06-29T22:00:00+00:00",
+      "publication_lag_hours": 24,
+      "local_window_start": null,
+      "n_measured_hours_usable": 20398,
+      "required_hours": 168,
+      "history_sufficient": true,
+      "history_age_hours": 3119.0,
+      "freshness_threshold_hours": 168,
+      "freshness_status": "provisional_not_validated",
+      "history_fresh": false
+    },
+    "4_coverage": {
+      "pre_forecast_status": "stale_history",
+      "eligible_methods": [],
+      "n_eligible_on_demand": 0,
+      "refusal_reason": "stale_history:age=3119h,max=168h"
+    },
+    "5_routing": {
+      "routing_version": "e5-routing-v0.4",
+      "routing_status": "provisional_not_validated_by_E4",
+      "chain": [
+        "e2-hgb",
+        "e2-weekly-profile-median",
+        "e2-weekly-naive"
+      ],
+      "plan": [
+        {
+          "rank": 1,
+          "method": "e2-hgb",
+          "eligible": false,
+          "reason": "stale_history:age=3119h,max=168h"
+        },
+        {
+          "rank": 2,
+          "method": "e2-weekly-profile-median",
+          "eligible": false,
+          "reason": "stale_history:age=3119h,max=168h"
+        },
+        {
+          "rank": 3,
+          "method": "e2-weekly-naive",
+          "eligible": false,
+          "reason": "stale_history:age=3119h,max=168h"
+        }
+      ]
+    },
+    "6_forecast": {
+      "executed": false,
+      "forecast_source": "no_method_executed",
+      "selected_method": null,
+      "team": null,
+      "method_run_id": null,
+      "route_status": null,
+      "n_predicted_hours": null,
+      "methods_used_per_hour": [],
+      "attempts": []
+    },
+    "7_validation": {
+      "performed": false,
+      "reason": "aucune prévision produite"
+    },
+    "8_explanation": {
+      "final_status": "stale_history",
+      "is_fallback": null,
+      "text": "Données insuffisantes pour toute méthode (stale_history:age=3119h,max=168h) : aucune méthode appelée."
+    },
+    "9_routing_only_cross_check": {
+      "applicable": true,
+      "routing_alone_eligible": [],
+      "consistent": true
+    }
+  },
+  "forecast": null
+}

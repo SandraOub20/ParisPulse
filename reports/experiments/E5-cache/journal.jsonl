@@ -1,0 +1,3 @@
+{"task": "build_c1", "seconds": 10.931058099959046, "n_counters": 113, "disk_bytes": 110126766, "peak_rss_mb": 519.93359375, "process_wall_seconds": 11.970143499958795, "repeat": 1, "finished_at": "2026-11-24T19:06:00.622326+00:00"}
+{"task": "build_c3", "seconds": 0.6135405999957584, "n_cases": 930, "disk_bytes": 2628433, "peak_rss_mb": 103.20703125, "process_wall_seconds": 4.9901842000545, "repeat": 1, "finished_at": "2026-11-24T19:06:05.604349+00:00"}
+{"task": "build_c2", "seconds": 7248.13447260001, "n_entries": 25, "per_entry_seconds": 0.30500440002651885, "disk_bytes": 97273, "peak_rss_mb": 104.55078125, "process_wall_seconds": 7250.295562900021, "repeat": 1, "finished_at": "2026-11-24T21:06:55.910683+00:00"}
