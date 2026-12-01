@@ -108,3 +108,12 @@ présentation, avec des exemples tirés de vrais calculs.
 - mettre la documentation à jour après les 78 changements arrivés sur `dev` ;
 - ajouter les captures d'écran au rapport ;
 - transformer le plan en diapositives.
+
+---
+
+## Travail en équipe
+
+Chacun avait ses missions, mais nous avons travaillé ensemble sur l'ensemble du projet
+ParisPulse : intégration, vérifications, résolution des problèmes et finalisation. Nous nous
+sommes entraidés tout au long du projet, et les différentes missions ont été menées dans un
+esprit de collaboration au sein de l'équipe 5.
