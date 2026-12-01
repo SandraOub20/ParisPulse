@@ -19,11 +19,11 @@ context:
   obs_publication_lag_hours: 24     # une observation météo horaire est disponible 24 h après
 protocol:
   id: proto-v1
-  status: proposed
   validated_at: null
   horizon_hours: 24
   # Hypothèse simulée à discuter ; J−1 ne prouve pas une latence fixe exacte.
   publication_lag_hours: 24
+  train_start: 2023-10-16
   train_until: 2026-07-01 
   validation_until: 2026-08-31
   test_start: 2026-10-01
