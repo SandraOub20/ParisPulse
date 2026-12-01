@@ -42,19 +42,19 @@ uv run --locked jupyter lab
 | Figures et cartes | Matplotlib, Plotly, Folium |
 | Future application | Streamlit, streamlit-folium |
 | Développement | JupyterLab, ipykernel, pytest, Ruff |
-| Expérience deep learning, installation séparée | PyTorch, groupe `dl` |
+| Expérience deep learning, installation séparée | PyTorch et Chronos-2 (`chronos-forecasting`), groupe `dl` |
 
 Le socle fonctionne sur CPU. PyArrow est aussi installé comme dépendance de Streamlit ; son usage interne reste facultatif. DuckDB et les bibliothèques de modèles supplémentaires pourront être ajoutés si les expériences les justifient.
 
-Pour installer PyTorch :
+Pour installer PyTorch et Chronos-2 :
 
 ```sh
 ./run.sh setup --group dl
-uv run --locked --group dl python -c "import torch; print(torch.__version__)"
+uv run --locked --group dl python -c "import torch, chronos; print(torch.__version__, chronos.__file__)"
 ./run.sh notebook
 ```
 
-Sous Linux/Windows, le groupe utilise l'index officiel des roues CPU ; sous macOS, la distribution standard est utilisée. Aucun poids préentraîné n'est téléchargé. Les commandes `check`, `test` et `notebook` du lanceur réutilisent l'environnement installé, sans le synchroniser à nouveau. Pour les appels directs à `uv run`, préciser `--group dl` si nécessaire. Relancer `setup` sans ce groupe retire les dépendances propres au deep learning.
+Sous Linux/Windows, PyTorch utilise l'index officiel des roues CPU ; sous macOS, la distribution standard est utilisée. Aucun poids préentraîné n'est téléchargé. Les commandes `check`, `test` et `notebook` du lanceur réutilisent l'environnement installé, sans le synchroniser à nouveau. Pour les appels directs à `uv run`, préciser `--group dl` si nécessaire. Relancer `setup` sans ce groupe retire les dépendances propres au deep learning.
 
 ## Éditeur et imports
 
@@ -112,7 +112,7 @@ jupyter lab --ip=0.0.0.0 --port=8888 --no-browser
 
 Ouvrir ensuite `http://localhost:8888` avec le jeton du serveur. Les ports 8888 et 8501 sont publiés uniquement sur l'interface locale de l'hôte. Le dépôt est monté dans `/workspace` : les fichiers modifiés dans le conteneur sont conservés sur l'hôte. La session se termine avec `exit` ; les modifications du système de fichiers hors du dépôt monté disparaissent. Sous Linux, adapter l'UID du développeur si les permissions du dossier monté l'exigent.
 
-Le groupe `dl` peut être installé pour une session avec `./run.sh setup --group dl`. Il n'est pas inclus dans l'image de base. Le port 8501 est réservé à la future application Streamlit ; aucun service applicatif n'existe encore.
+Le groupe `dl` est inclus dans l'image : l'application importe PyTorch au démarrage. Dans le conteneur, après extraction de l'instantané de données, lancer l'application avec `./run.sh app --server.address=0.0.0.0` puis ouvrir `http://localhost:8501`.
 
 ## Configuration scientifique et suite du travail
 
