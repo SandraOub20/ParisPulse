@@ -1,6 +1,6 @@
 # Rapport de l'équipe 2 : prévision à 24 h sur les sites connus
 
-Équipe : Idir, Esther, Ania, Emmanuelle. Version du 2026-11-28. Le détail est dans le [suivi](E2_SUIVI.md), les fiches d'expérience dans [reports/experiments/](../experiments/), et la prise en main dans [E2_PRISE_EN_MAIN.md](E2_PRISE_EN_MAIN.md).
+Équipe : Idir, Esther, Ania, Emmanuelle. Version du 2026-12-01. Le détail est dans le [suivi](E2_SUIVI.md), les fiches d'expérience dans [reports/experiments/](../experiments/), et la prise en main dans [E2_PRISE_EN_MAIN.md](E2_PRISE_EN_MAIN.md).
 
 ## 1. Question étudiée
 
@@ -68,16 +68,16 @@ Chaque modèle est rangé dans `artifacts/models/<nom>/`, avec ses poids, `metad
 
 | Modèle | Méthode | Contexte | Graine | Réglage particulier | Rôle | Expérience |
 | --- | --- | --- | --- | --- | --- | --- |
-| **`e2-hgb-ctx-20260701-s0-b357`** | HGB | tout | 0 | 342 arbres (s'arrête seul) | **Servi par l'application** (D-24) | 03, 04, test |
+| **`e2-hgb-ctx-20260701-s0-b357`** | HGB | tout | 0 | 342 arbres (s'arrête seul) | **Servi par défaut par l'application** (D-24) | 03, 04, test |
 | `e2-hgb-noctx-20260701-s0-0af3` | HGB | aucun | 0 | `max_iter=2000` (679 arbres) | Comparaison sans contexte | 04 |
 | `e2-hgb-ctx-20260701-s0-70b9` | HGB | sans calendrier | 0 | `max_iter=2000` | Étape 2 : rôle du calendrier | 04 |
 | `e2-hgb-ctx-20260701-s0-55d2` | HGB | sans grèves | 0 | `max_iter=2000` | Étape 2 : rôle des grèves | 04 |
 | `e2-hgb-ctx-20260701-s0-6a8b` | HGB | sans météo prévue | 0 | `max_iter=2000` | Étape 2 : rôle de la météo | 04 |
-| **`e2-mlp-ctx-20260701-s0-9ce9`** | MLP (A) | tout | 0 | seuil de 84 h | **MLP de l'application** (avec repli), déclaré dans 03 | 03, 04, 05, test |
+| **`e2-mlp-ctx-20260701-s0-9ce9`** | MLP (A) | tout | 0 | seuil de 84 h | **MLP retenu**, sélectionnable dans l'application (avec repli), déclaré dans 03 | 03, 04, 05, test |
 | `e2-mlp-ctx-20260701-s1-9318` | MLP (A) | tout | 1 | seuil de 84 h | Variabilité entre graines | 03, 05 |
 | `e2-mlp-ctx-20260701-s2-6278` | MLP (A) | tout | 2 | seuil de 84 h | Variabilité entre graines | 03, 05 |
 | `e2-mlp-noctx-20260701-s0-5114` | MLP | aucun | 0 | seuil de 84 h | Comparaison sans contexte | 04 |
-| `e2-mlp-ctx-20260701-s0-37f5` | MLP masqué (B) | tout | 0 | masquage 10 %, seuil de 24 h | Bras B ; calculé pour information sur le test | 05, test |
+| `e2-mlp-ctx-20260701-s0-37f5` | MLP masqué (B) | tout | 0 | masquage 10 %, seuil de 24 h | Bras B ; sélectionnable dans l'application (expérimental) ; calculé pour information sur le test | 05, test |
 | `e2-mlp-ctx-20260701-s1-bd12` | MLP masqué (B) | tout | 1 | masquage 10 %, seuil de 24 h | Bras B | 05 |
 | `e2-mlp-ctx-20260701-s2-f26e` | MLP masqué (B) | tout | 2 | masquage 10 %, seuil de 24 h | Bras B | 05 |
 | `e2-mlp-ctx-20260701-s0-a3b2` | MLP masqué | tout | 0 | masquage 25 %, seuil de 24 h | Écarté par le contrôle sur juin, gardé pour la transparence | 05 (gel) |
@@ -85,13 +85,14 @@ Chaque modèle est rangé dans `artifacts/models/<nom>/`, avec ses poids, `metad
 | `e2-mlp-ctx-20260701-s2-5238` | MLP masqué | tout | 2 | masquage 25 %, seuil de 24 h | Idem | 05 (gel) |
 
 Remarques sur ce tableau :
+- En gras : le modèle proposé par défaut et le MLP retenu.
 - Le bras **A′** d'EXP-E2-05 n'est pas un modèle à part : ce sont les poids de A (`9ce9`, `9318`, `6278`), utilisés avec un seuil de 24 h. Ses fichiers de prévision portent le suffixe `-seuil24`.
 - Les **références** n'apprennent rien et n'ont pas de dossier de modèle. Leurs prévisions s'appellent `e2-reference-measured` (même heure 7 jours avant) et `e2-reference_profile-measured` (médiane des 4 semaines). `measured` signifie qu'elles ne lisent que les vraies mesures.
 - Dans EXP-E2-05, les fichiers de prévision ajoutent le niveau de panne au nom, par exemple `e2-mlp-ctx-20260701-s0-37f5_panne-96`.
 
 ## 5. Vérifications
 
-- Chaque fonction est testée sur de petits exemples calculés à la main. La suite `pytest` complète passe (460 tests).
+- Chaque fonction est testée sur de petits exemples calculés à la main. La suite `pytest` complète du projet passe (570 tests, sur `dev` au 2026-12-01).
 - Le calcul en bloc d'une expérience donne **les mêmes fichiers** que le calcul cas par cas, à 1e-3 près (MLP, arrondi `float32`), en 2 à 3 min au lieu d'environ 45.
 - Les fichiers de prévision ont le format du contrat d'E4 : 24 lignes par cas, aucun doublon, vide plutôt que 0. C'est vérifié avec `check_forecasts.py` d'E4 sur toutes les livraisons (03, 04, les 5 niveaux de 05 et le test). La seule alerte est le `fit_cutoff` vide des références, qui n'apprennent rien.
 - Le score d'EXP-E2-03 recalculé par E2 est identique au `scores.csv` officiel d'E4.
@@ -131,7 +132,7 @@ Remarques sur ce tableau :
 | MLP | 22,23 | 23,38 | **+1,15** | 88 / 95 |
 
 - **Le gain vient surtout du calendrier.** Les jours fériés, le contexte évite une erreur de 6 à 10 vélos/h. Retirer le calendrier coûte 0,48 au HGB, retirer la météo 0,17 (sous le seuil), et retirer les grèves rien du tout (il n'y en a aucune en été).
-- **Les jours de pluie prévue, le contexte dégrade**, de −0,6 pour le HGB et −3,2 pour le MLP, sur 5 jours seulement. Le test le confirme pour le MLP : 21,1 contre 19,4 pour le HGB sur 14 jours de pluie prévue.
+- **Les jours de pluie prévue, le contexte dégrade** la prévision, de 0,6 pour le HGB et de 3,2 pour le MLP, sur 5 jours seulement. Le test va dans le même sens pour le MLP : 21,1 contre 19,4 pour le HGB sur 14 jours de pluie prévue. Il ne permet pas d'isoler le rôle du contexte, car aucun modèle sans contexte n'y est comparé.
 - Décision : le HGB avec contexte reste servi.
 
 **EXP-E2-05, robustesse du MLP aux pannes** ([fiche](../experiments/EXP-E2-05.md), comparaison individuelle d'Idir). On compare 4 bras :
@@ -150,9 +151,9 @@ On efface ensuite une partie de la semaine visible des 6 014 cas. MAE en lecture
 | 144 dernières heures | 28,49 (repli) | 46,00 | **28,20** | 30,26 |
 | la moitié au hasard | 27,36 | 27,74 | **25,69** | 28,64 |
 
-- **Le masquage aide nettement dès que la semaine est trouée.** Sur les vraies semaines de 83 à 24 h mesurées, B fait 15,7 contre 24,1 pour le repli de A. B est aussi beaucoup plus stable entre graines.
+- **Le masquage aide nettement dès que la semaine est trouée.** Sur les vraies semaines de 83 à 24 h mesurées (46 cas seulement), B fait 15,7 contre 24,1 pour le repli de A et 18,4 pour A′. Sous les pannes simulées, B est aussi beaucoup plus stable entre graines que A′.
 - Sans masquage, le MLP forcé à prévoir s'effondre (46,0).
-- **Mais B perd 0,39 sur les semaines complètes**, juste au-delà du bruit entre graines (0,36). La règle figée demandait que B ne perde pas plus que ce bruit : **A reste le MLP servi.**
+- **Mais B perd 0,39 sur les semaines complètes** (140 à 168 h mesurées, 5 659 cas : 22,77 contre 22,38), juste au-delà du bruit entre graines (0,36). Sur l'ensemble des cas (ligne « rien effacé »), l'écart est de 0,34. La règle figée demandait que B ne perde pas plus que ce bruit : **A reste le MLP servi.**
 - Piste chiffrée, à mesurer dans une nouvelle fiche : servir A sur les semaines complètes et B entre 24 et 83 h, au lieu du repli.
 
 **Test final** ([fiche](../experiments/EXP-E2-TEST.md)) : octobre-novembre 2026, lu une seule fois après le gel D-07. 3 966 cas comparés sur 43 jours, période qui contient la Toussaint, 2 jours fériés et 3 jours de grève.
@@ -165,7 +166,7 @@ On efface ensuite une partie de la semaine visible des 6 014 cas. MAE en lecture
 | Médiane 4 semaines | 27,64 | | |
 
 - **Les choix tiennent hors période** : les deux modèles battent nettement les références, aux heures de pointe comme au total.
-- **La nuance de la validation se confirme.** En semaines normales, le gain sur la médiane n'est pas significatif : +8 % [−14 ; +25] pour le HGB. Pendant les transitions et les vacances, il va de +35 à +57 %.
+- **La nuance de la validation se confirme.** En semaines normales, le gain sur la médiane n'est pas significatif : +8 % [−14 ; +25] pour le HGB. Pendant les transitions et les vacances, il va de +35 à +39 % pour le HGB et de +49 à +57 % pour le MLP A.
 - **Hors période, le MLP bat le HGB** (−2,45 vélos/h), surtout pendant les ruptures et les jours fériés ou de grève. Le HGB reste meilleur en semaines normales et les jours de pluie.
 - Le MLP B, masqué et calculé pour information, fait 16,86 : sur des semaines réelles d'automne, le masquage ne coûte rien.
 - Aucun choix n'est changé d'après le test (D-07).
@@ -184,7 +185,7 @@ On efface ensuite une partie de la semaine visible des 6 014 cas. MAE en lecture
 | E1 | L'instantané, les mesures publiées, le contexte (`e1-context/0.3.0`) et la date de début des données | Nos retours : zéros et valeurs remplies (D-11), décalage de 2 h de juillet |
 | E4 | Les cas `proto-v1` et le code de score | Les prévisions d'EXP-E2-03, notées par leur `backtest.py`, avec des scores identiques aux nôtres ; celles d'EXP-E2-04, 05 et du test sont livrées en zip, et leur score officiel reste à confirmer |
 | E3 | La liste des sites réservés | Notre MLP, transféré aux nouveaux sites, ainsi que `predict_24h`, `write_predictions` et `train.load_model` |
-| E5 | La signature `predict_24h(case, history, variant)` | Sur `dev`, l'application propose **le HGB par défaut** (« EXP-E2-03 retient le HGB »), appelé avec le contexte et les seules vraies mesures, puis nos 2 références. Le repli est affiché quand le HGB refuse. Le MLP d'E2 n'apparaît que pour les nouveaux sites, à travers E3 |
+| E5 | La signature `predict_24h(case, history, variant)` | Sur `dev`, pour les sites connus, l'application propose **le HGB par défaut** (« EXP-E2-03 retient le HGB »), appelé avec le contexte et les seules vraies mesures. Le MLP A et le MLP B (expérimental) sont sélectionnables séparément, ainsi que nos 2 références. Le repli est affiché, avec sa raison, quand un modèle refuse un cas |
 
 ## 9. Recommandation et limites
 
